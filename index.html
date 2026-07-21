@@ -293,6 +293,19 @@
   .modal footer { padding: 13px 20px calc(13px + env(safe-area-inset-bottom)); border-top: 1px solid var(--grid); display: flex; gap: 9px; justify-content: flex-end; flex-wrap: wrap; }
   .copyok { color: var(--good-text); font-size: 13px; align-self: center; display: none; font-weight: 600; }
   .fallen li { margin-bottom: 6px; }
+  /* Einheiten-/Fall-Auswahl */
+  .unitpick { display: flex; gap: 9px; flex-wrap: wrap; margin: 4px 0 18px; }
+  .unitpick button {
+    flex: 1; min-width: 170px; text-align: left; cursor: pointer; font-family: inherit;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    border-radius: 14px; padding: 11px 14px; font-size: 13.5px; font-weight: 650;
+    box-shadow: var(--shadow-soft); letter-spacing: -0.01em;
+  }
+  .unitpick button .t { display: block; font-size: 11px; color: var(--muted); font-weight: 650; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+  .unitpick button.active { border-color: var(--accent); background: var(--accent-soft); }
+  .unitpick button.active .t { color: var(--accent-deep); }
+  .unit, .fcase { display: none; }
+  .unit.active, .fcase.active { display: block; animation: fadein .2s ease; }
   .stufenlegende { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 8px 0 2px; }
   .savedot { font-size: 11.5px; color: var(--muted); display: none; }
   footer.app { text-align: center; color: var(--muted); font-size: 12px; padding: 16px 20px 6px; }
@@ -383,8 +396,16 @@
 
 <!-- ============ TRAINING ============ -->
 <section class="tabpane" id="pane-training">
-  <h2>Training 01</h2>
-  <p class="lede"><b>Auftragsklärung und Steuerung unter Eskalation.</b> Ziel: Die vorhandenen Stärken in Auftragsklärung und Gesprächssteuerung unter hoher emotionaler Spannung einsetzen, ohne vorschnell zu kontrollieren oder einen gemeinsamen Auftrag zu unterstellen.</p>
+  <h2>Training</h2>
+  <p class="lede">Wähle eine Einheit. Jede Einheit gehört zu einem Ziel Deines Lernplans — Deine Eingaben werden automatisch gespeichert.</p>
+  <div class="unitpick" id="unitPick">
+    <button data-unit="1" class="active"><span class="t">Training 01 · Ziel A</span>Auftragsklärung unter Eskalation</button>
+    <button data-unit="2"><span class="t">Training 02 · Ziel A</span>Konfliktschleife &amp; Perspektivwahl</button>
+    <button data-unit="3"><span class="t">Training 03 · Ziel B</span>Hoch belastetes Familiensystem</button>
+  </div>
+
+  <div class="unit active" id="unit1">
+  <p class="lede"><b>Auftragsklärung und Steuerung unter Eskalation.</b> Ziel: Die vorhandenen Stärken in Auftragsklärung und Gesprächssteuerung unter hoher emotionaler Spannung einsetzen, ohne vorschnell zu kontrollieren oder einen gemeinsamen Auftrag zu unterstellen. Fall: Mara &amp; Alex (Tab „Fall").</p>
 
   <div class="card">
     <h3 style="margin-top:0">Zeitvariante wählen</h3>
@@ -426,12 +447,113 @@
     <blockquote>Woran erkenne ich in meiner Praxis, dass meine Gesprächssteuerung einen sicheren Arbeitsrahmen ermöglicht — und woran, dass sie die Eigenverantwortung der Beteiligten einschränkt?</blockquote>
     <div class="field"><textarea id="trTransfer" placeholder="Deine Antwort — gern mit einem konkreten Beispiel aus Deiner Arbeit mit Pflegefamilien"></textarea></div>
   </div>
+  </div><!-- /unit1 -->
+
+  <!-- ===== Training 02 ===== -->
+  <div class="unit" id="unit2">
+  <p class="lede"><b>Die Konfliktschleife zirkulär beschreiben und eine Perspektive begründet wählen.</b> Ziel: Das Eskalationsmuster von Mara &amp; Alex so beschreiben, dass Handlungen verbunden werden, ohne eine Person zum Problemträger zu machen — und danach aus den fünf Perspektiven eine begründete Auswahl treffen.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Schritt 1 · Die Schleife formulieren</h3>
+    <p class="lede" style="margin-bottom:8px">Baustein: „Je … desto … Dieser/Diese … erhöht wiederum …" — beide Bewegungen (Maras Dringlichkeit, Alex' Rückzug) müssen vorkommen, keine Schuldzuweisung.</p>
+    <div class="field"><label>Deine zirkuläre Beschreibung im Wortlaut</label><textarea id="t2loop" placeholder="„Je dringlicher Sie …, desto … Dieser … erhöht wiederum …“"></textarea></div>
+    <div class="field"><label>Deine Prüffrage an beide</label><textarea id="t2check" placeholder="Woran erkennst Du, ob die Beschreibung für beide passt? Z. B.: „Passt diese Beschreibung für Sie beide, oder fehlt etwas Entscheidendes?“"></textarea></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Schritt 2 · Fünf Perspektiven, fünf Zugänge</h3>
+    <p class="lede" style="margin-bottom:8px">Formuliere zu jeder Perspektive eine konkrete Frage oder Intervention für diese Schleife (Nachschlagen: Tab „Methoden").</p>
+    <div class="field"><label>Lösungsfokussiert</label><textarea id="t2p1"></textarea></div>
+    <div class="field"><label>Narrativ</label><textarea id="t2p2"></textarea></div>
+    <div class="field"><label>Strukturell</label><textarea id="t2p3"></textarea></div>
+    <div class="field"><label>Mehrgenerational</label><textarea id="t2p4"></textarea></div>
+    <div class="field"><label>Hypnosystemisch</label><textarea id="t2p5"></textarea></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Schritt 3 · Begründete Auswahl</h3>
+    <div class="field"><label>Welche Perspektive wählst Du für die nächste Intervention — und warum?</label><textarea id="t2sel" placeholder="Begründung entlang der Auswahlhilfe: Auftrag · Sicherheit · beobachtbare Dynamik vs. Hypothese · Prozesszeitpunkt"></textarea></div>
+    <div class="field"><label>Mögliche Nebenwirkung und Dein Wirkungskriterium</label><textarea id="t2why" placeholder="Was könnte die Intervention ungewollt bewirken? Woran prüfst Du beobachtbar, ob sie hilft?"></textarea></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Auswertung &amp; Transfer</h3>
+    <p class="lede" style="margin-bottom:8px">Zum Feedback die Schleife und Deine Auswahl an Claude geben (Fallgenerator-Karte unten hat den passenden Prompt-Knopf) oder in der nächsten Beratungssitzung gezielt auf Schleifen achten.</p>
+    <div class="field"><label>Notizen zur Auswertung</label><textarea id="t2eval"></textarea></div>
+    <blockquote>Transferfrage: Wo habe ich in meiner Praxis zuletzt eine Eskalationsschleife als Schuldgeschichte erzählt bekommen — und wie könnte ich sie zirkulär zurückgeben?</blockquote>
+  </div>
+  </div><!-- /unit2 -->
+
+  <!-- ===== Training 03 ===== -->
+  <div class="unit" id="unit3">
+  <p class="lede"><b>Orientierung im hoch belasteten Familiensystem.</b> Ziel: Ebenen, Risiken, Ressourcen und das Helfersystem gleichzeitig erfassen, Beobachtung von Bewertung und Hypothese trennen — und einen bearbeitbaren nächsten Schritt finden. Fall: Pflegefamilie Brandt (Tab „Fall" → Fall 02).</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Schritt 1 · Mehr-Ebenen-Fallkarte</h3>
+    <p class="lede" style="margin-bottom:8px">Notiere zu jeder Ebene, was Du aus der Falldarstellung weißt — und markiere, wo Dir Informationen fehlen.</p>
+    <div class="field"><label>Kind (Leon)</label><textarea id="t3k1" placeholder="Bedürfnisse, Verhalten, Bindungserfahrungen, Schule …"></textarea></div>
+    <div class="field"><label>Pflegefamilie (Paar- und Elternebene)</label><textarea id="t3k2" placeholder="Belastung, Rollenverteilung, Paardynamik, Ressourcen …"></textarea></div>
+    <div class="field"><label>Herkunftssystem (leibliche Mutter, Umgang)</label><textarea id="t3k3" placeholder="Loyalitäten, Kontakte, Übergänge …"></textarea></div>
+    <div class="field"><label>Helfersystem (Jugendamt, Schule, Du selbst)</label><textarea id="t3k4" placeholder="Wer erwartet was? Wo überschneiden oder widersprechen sich Aufträge?"></textarea></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Schritt 2 · Beobachtung, Bewertung, Hypothese trennen</h3>
+    <div class="field"><label>Drei konkrete Beobachtungen (ohne Interpretation)</label><textarea id="t3obs"></textarea></div>
+    <div class="field"><label>Eine eigene Bewertung/Resonanz — als solche gekennzeichnet</label><textarea id="t3bew" placeholder="Was löst der Fall bei Dir aus? Zu welcher Handlung drängt Dich das?"></textarea></div>
+    <div class="field"><label>Zwei alternative, vorläufige Hypothesen</label><textarea id="t3hyp" placeholder="Zirkulär formuliert, als vorläufig gekennzeichnet — was würde jede ausblenden?"></textarea></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Schritt 3 · Ressourcen und Auftragsklärung</h3>
+    <div class="field"><label>Ressourcen unter Belastung — konkret</label><textarea id="t3res" placeholder="Was trägt in diesem System trotz allem? Woran machst Du das fest?"></textarea></div>
+    <div class="field"><label>Auftragskonflikte im Helfersystem</label><textarea id="t3auf" placeholder="Jugendamt, Schule, Pflegeeltern, Kind — wessen Auftrag an Dich ist es eigentlich?"></textarea></div>
+    <div class="field"><label>Dein bearbeitbarer nächster Schritt</label><textarea id="t3next" placeholder="Klein, verantwortbar, überprüfbar — was vereinbarst Du mit wem?"></textarea></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Auswertung &amp; Transfer</h3>
+    <div class="field"><label>Notizen zur Auswertung</label><textarea id="t3eval"></textarea></div>
+    <blockquote>Transferfrage: Bei welcher meiner zehn Familien lohnt sich eine Mehr-Ebenen-Fallkarte — und welche Ebene übersehe ich dort am ehesten?</blockquote>
+  </div>
+  </div><!-- /unit3 -->
+
+  <!-- ===== Fallgenerator ===== -->
+  <div class="card" style="border-top: 3px solid var(--accent)">
+    <h3 style="margin-top:0">Neuen Übungsfall erstellen (Fallgenerator)</h3>
+    <p class="lede" style="margin-bottom:10px">Erzeugt einen fertigen Prompt, mit dem Claude Dir jederzeit einen neuen, erfundenen Übungsfall im Stil dieser Lernumgebung baut — inklusive Eingangsszene, Rollenanweisung und Auswertung.</p>
+    <div class="grid2">
+      <div class="field"><label>Schwerpunkt</label>
+        <select id="genFocus">
+          <option>Eskalierter Paarkonflikt</option>
+          <option>Hoch belastetes Familiensystem mit Pflegekind</option>
+          <option>Pflegefamilie und Helfersystem / Jugendamt</option>
+          <option>Beratungsgespräch zu Trauma und auffälligem Verhalten</option>
+          <option>Überprüfung eines Bewerberpaars (Erziehungsstelle)</option>
+        </select>
+      </div>
+      <div class="field"><label>Herausforderung</label>
+        <select id="genLevel">
+          <option>moderat — Übungssicherheit aufbauen</option>
+          <option>anspruchsvoll — an meiner Grenze arbeiten</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn primary" id="btnGen">Fall-Prompt erzeugen</button>
+  </div>
 </section>
 
 <!-- ============ SIMULATION ============ -->
 <section class="tabpane" id="pane-simulation">
-  <h2>Fallsimulation 01 · Mara und Alex</h2>
-  <p class="lede">Alle Namen und Merkmale sind erfunden. Mara und Alex leben seit zwölf Jahren zusammen, zwei Kinder im Schulalter. Mara hat den Termin vereinbart; beide berichten von häufigen, lauten Konflikten und zunehmendem Rückzug. Vor Beginn liegen keine ausreichenden Informationen vor, um Sicherheitsfragen abschließend zu beurteilen.</p>
+  <h2>Fallsimulationen</h2>
+  <p class="lede">Alle Namen und Merkmale sind erfunden. Wähle einen Fall.</p>
+  <div class="unitpick" id="casePick">
+    <button data-case="1" class="active"><span class="t">Fall 01 · Paarkonflikt</span>Mara und Alex</button>
+    <button data-case="2"><span class="t">Fall 02 · Pflegefamilie</span>Familie Brandt und Leon</button>
+  </div>
+
+  <div class="fcase active" id="case1">
+  <p class="lede">Mara und Alex leben seit zwölf Jahren zusammen, zwei Kinder im Schulalter. Mara hat den Termin vereinbart; beide berichten von häufigen, lauten Konflikten und zunehmendem Rückzug. Vor Beginn liegen keine ausreichenden Informationen vor, um Sicherheitsfragen abschließend zu beurteilen.</p>
 
   <div class="pcards" style="margin-bottom:14px">
     <div class="pcard" style="--pc: var(--mara)">
@@ -467,8 +589,54 @@
     <button class="btn primary" id="btnSimPrompt">Simulations-Prompt erzeugen</button>
     <div class="note" style="margin-bottom:0"><b>Spielregeln der Simulation:</b> Claude übernimmt Mara und Alex realistisch, reagiert auf Deine konkrete Intervention (weder künstlich leicht noch grundsätzlich erfolglos), gibt keine fachliche Hilfestellung außer auf Anforderung, erfindet keine Gewaltgeschichte — und wertet erst nach einem sinnvollen Lernabschnitt strukturiert aus.</div>
   </div>
+  </div><!-- /case1 -->
 
-  <div class="note safety"><b>Sicherheitsvorbehalt:</b> Konflikt ist nicht gleich Gewalt. Vor gemeinsamer Deeskalationsarbeit prüfen, ob beide frei sprechen können und ob Einschüchterung, Drohung, Kontrolle oder Gewalt eine Rolle spielen. Bei relevanten Hinweisen reicht Allparteilichkeit nicht aus — Schutz und passende Fachklärung haben Vorrang.</div>
+  <!-- ===== Fall 02 ===== -->
+  <div class="fcase" id="case2">
+  <p class="lede">Sabine (48) und Thomas Brandt (51) sind seit anderthalb Jahren Pflegeeltern von Leon (7). Leon hat mehrere Beziehungsabbrüche hinter sich; in der Schule kommt es zu heftigen Wutausbrüchen, zu Hause verweigert er zunehmend und schläft schlecht. Die leibliche Mutter nimmt Umgangskontakte unregelmäßig wahr; nach ausgefallenen Terminen verschärft sich Leons Verhalten. Das Jugendamt (Frau Kaya) bittet um eine Einschätzung zur Umgangsregelung, die Schule fordert eine Schulbegleitung. Sabine hat das Beratungsgespräch vereinbart. Es liegen keine Hinweise auf akute Gefährdung vor — die Belastung des Systems ist hoch.</p>
+
+  <div class="pcards" style="margin-bottom:14px">
+    <div class="pcard" style="--pc: var(--mara)">
+      <h4>Sabine Brandt</h4>
+      <p>· wirkt erschöpft; führt ein „Vorfallstagebuch" über Leons Ausbrüche</p>
+      <p>· fürchtet, als Pflegemutter zu versagen, wenn die Schule eskaliert</p>
+      <p>· wünscht sich, dass Thomas die Belastung ernster nimmt</p>
+    </div>
+    <div class="pcard" style="--pc: var(--alex)">
+      <h4>Thomas Brandt</h4>
+      <p>· relativiert: „Der Junge braucht einfach Zeit, das wird schon"</p>
+      <p>· erlebt Sabines Tagebuch als „Problemsuche" und zieht sich zurück</p>
+      <p>· ärgert sich über „ständig neue Forderungen von allen Seiten"</p>
+    </div>
+    <div class="pcard" style="--pc: #1baf7a">
+      <h4>Helfersystem</h4>
+      <p>· Frau Kaya (Jugendamt): braucht zeitnah eine Einschätzung zum Umgang</p>
+      <p>· Schule: droht mit Attest-Forderung und Schulbegleitung</p>
+      <p>· leibliche Mutter: möchte Leon „nicht verlieren", sagt Termine kurzfristig ab</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Eingangsszene</h3>
+    <div class="scene">
+      <div class="bubble mara"><div class="who">Sabine</div>„Ich habe alles aufgeschrieben, jede Woche. Es wird nicht besser, es wird mehr. Und wenn die Schule jetzt auch noch Druck macht, weiß ich nicht, wie lange ich das noch schaffe.“</div>
+      <div class="bubble alex"><div class="who">Thomas</div>„Jetzt übertreib doch nicht. Er ist sieben. Bei uns zu Hause ist es doch meistens in Ordnung — sie redet alles schlechter, als es ist.“</div>
+      <div class="bubble mara"><div class="who">Sabine</div>„Meistens in Ordnung? Du bist ja auch nie da, wenn es knallt. Frau Kaya will bis Ende des Monats eine Einschätzung von uns. Von uns beiden.“</div>
+      <div class="bubble beide">Thomas lehnt sich zurück und schaut aus dem Fenster. Sabine schiebt Dir das Tagebuch über den Tisch.</div>
+    </div>
+    <blockquote>Wie steigst Du ein — und mit wem arbeitest Du zuerst?</blockquote>
+    <div class="field"><textarea id="simInt2" placeholder="Deine erste Intervention — wörtlich"></textarea></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Simulation live durchspielen</h3>
+    <p class="lede" style="margin-bottom:8px">Claude übernimmt Sabine und Thomas (auf Wunsch auch ein Telefonat mit Frau Kaya). Prompt erzeugen, kopieren, in einen Claude-Chat einfügen.</p>
+    <button class="btn primary" id="btnSimPrompt2">Simulations-Prompt erzeugen</button>
+    <div class="note" style="margin-bottom:0"><b>Hinweis zum Fall:</b> Trainiere hier bewusst Ziel B — Ebenen sortieren, Aufträge trennen (Beratung der Pflegeeltern ≠ Einschätzung für das Jugendamt), Ressourcen sichtbar machen. Die Mehr-Ebenen-Fallkarte dazu findest Du unter Training 03.</div>
+  </div>
+  </div><!-- /case2 -->
+
+  <div class="note safety"><b>Sicherheitsvorbehalt:</b> Konflikt ist nicht gleich Gewalt. Vor gemeinsamer Deeskalationsarbeit prüfen, ob beide frei sprechen können und ob Einschüchterung, Drohung, Kontrolle oder Gewalt eine Rolle spielen. Bei relevanten Hinweisen reicht Allparteilichkeit nicht aus — Schutz und passende Fachklärung haben Vorrang. In der Arbeit mit Pflegekindern gilt zusätzlich: Bei Hinweisen auf Kindeswohlgefährdung hat die Schutzklärung mit dem Jugendamt Vorrang vor jedem Beratungsauftrag.</div>
 </section>
 
 <!-- ============ METHODEN ============ -->
@@ -725,7 +893,9 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 const fmtDate = iso => { if(!iso) return ""; const [y,m,d] = iso.split("-"); return `${d}.${m}.${y}`; };
 
-const FIELD_IDS = ["trInt","trGoal","trSign","trRisk","trAuf","trLoop","trAlt","ev1","ev2","ev3","ev4","ev5","ev6","trTransfer","simInt","wr1","wr2","wr3","wr4","wr5","fr1","fr2","fr3","fr4","fr5","fr6","fr7","fr8","fr9"];
+const FIELD_IDS = ["trInt","trGoal","trSign","trRisk","trAuf","trLoop","trAlt","ev1","ev2","ev3","ev4","ev5","ev6","trTransfer","simInt","wr1","wr2","wr3","wr4","wr5","fr1","fr2","fr3","fr4","fr5","fr6","fr7","fr8","fr9",
+  "t2loop","t2check","t2p1","t2p2","t2p3","t2p4","t2p5","t2sel","t2why","t2eval",
+  "t3k1","t3k2","t3k3","t3k4","t3obs","t3bew","t3hyp","t3res","t3auf","t3next","t3eval","simInt2"];
 
 /* ---------- Persistenz (Gerätespeicher) ---------- */
 const SKEY = "lerncoach-state-v1";
@@ -895,6 +1065,16 @@ document.querySelectorAll("input[name=tvar]").forEach(r => r.addEventListener("c
   $("trVertieft").style.display = document.querySelector("input[name=tvar]:checked").value === "vertieft" ? "" : "none";
 }));
 
+/* ---------- Einheiten- und Fall-Auswahl ---------- */
+$("unitPick").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+  $("unitPick").querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b));
+  document.querySelectorAll(".unit").forEach(u => u.classList.toggle("active", u.id === "unit" + b.dataset.unit));
+}));
+$("casePick").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+  $("casePick").querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b));
+  document.querySelectorAll(".fcase").forEach(u => u.classList.toggle("active", u.id === "case" + b.dataset.case));
+}));
+
 /* ---------- Modal ---------- */
 let modalFile = "export.md";
 function openModal(title, hint, text, opts = {}) {
@@ -961,6 +1141,16 @@ function buildExport() {
     ev.forEach((v,i) => { if (v) L.push(`### ${lbl[i]}`, ``, v, ``); });
   }
   if (f("trTransfer")) L.push(`## Transferfrage — Antwort`, ``, f("trTransfer"), ``);
+  const t2 = { t2loop:"Zirkuläre Beschreibung der Schleife", t2check:"Prüffrage an beide", t2p1:"Perspektive lösungsfokussiert", t2p2:"Perspektive narrativ", t2p3:"Perspektive strukturell", t2p4:"Perspektive mehrgenerational", t2p5:"Perspektive hypnosystemisch", t2sel:"Begründete Auswahl", t2why:"Nebenwirkung und Wirkungskriterium", t2eval:"Auswertungsnotizen" };
+  if (Object.keys(t2).some(id => f(id))) {
+    L.push(`## Training 02 — Konfliktschleife & Perspektivwahl`, ``);
+    Object.entries(t2).forEach(([id,n]) => { const v = f(id); if (v) L.push(`**${n}:**`, ``, v, ``); });
+  }
+  const t3 = { t3k1:"Ebene Kind (Leon)", t3k2:"Ebene Pflegefamilie", t3k3:"Ebene Herkunftssystem", t3k4:"Ebene Helfersystem", t3obs:"Beobachtungen", t3bew:"Eigene Bewertung/Resonanz", t3hyp:"Alternative Hypothesen", t3res:"Ressourcen", t3auf:"Auftragskonflikte", t3next:"Nächster Schritt", t3eval:"Auswertungsnotizen", simInt2:"Erste Intervention Fall 02 (Wortlaut)" };
+  if (Object.keys(t3).some(id => f(id))) {
+    L.push(`## Training 03 — Hoch belastetes Familiensystem (Fall Brandt/Leon)`, ``);
+    Object.entries(t3).forEach(([id,n]) => { const v = f(id); if (v) L.push(`**${n}:**`, ``, v, ``); });
+  }
   if (state.transfer.length) {
     L.push(`## Transferlog`, ``, `| Datum | Situation | bewusst erprobte Fähigkeit | beobachtete Wirkung | eigene Resonanz | beibehalten/verändern |`, `|---|---|---|---|---|---|`);
     state.transfer.forEach(e => L.push(`| ${fmtDate(e.date)} | ${mdEscapeCell(e.sit)} | ${mdEscapeCell(e.skill)} | ${mdEscapeCell(e.effect)} | ${mdEscapeCell(e.res)} | ${mdEscapeCell(e.keep)} |`));
@@ -1033,6 +1223,50 @@ $("btnSimPrompt").addEventListener("click", () => {
 iv ? `Meine erste Intervention im Wortlaut:\n"${iv}"` : `Frage mich zu Beginn: "Wie lautet Deine erste Intervention im Wortlaut?"`
   ].join("\n");
   openModal("Simulations-Prompt für Claude", "In einen Claude-Chat einfügen — die Simulation startet direkt mit der Eingangsszene.", p, { file: "simulations-prompt.txt" });
+});
+
+$("btnSimPrompt2").addEventListener("click", () => {
+  const iv = ($("simInt2").value || "").trim();
+  const p = [
+`Modus: Fallsimulation. Fokus: Orientierung in einem hoch belasteten Familiensystem — Pflegefamilie (Training 03 aus meinem Lerncoach, Ziel B meines Lernplans).`,
+``,
+`Kontext zu mir: Familientherapeut in der Arbeit mit Pflegefamilien; solide systemische Grundkenntnisse; Stärken in Auftragsklärung und Gesprächssteuerung; Entwicklungsfeld: bei hoch belasteten Familiensystemen Orientierung halten, Systemebenen priorisieren, Auftragskonflikte im Helfersystem trennen. Bevorzugte Perspektiven: lösungsfokussiert, narrativ, strukturell, mehrgenerational, hypnosystemisch. Feedback bitte qualitativ, klar und kritisch-konstruktiv — bestätige mich nicht pauschal.`,
+``,
+`Fall (alle Namen erfunden): Sabine (48) und Thomas Brandt (51), seit anderthalb Jahren Pflegeeltern von Leon (7). Leon hat mehrere Beziehungsabbrüche hinter sich; heftige Wutausbrüche in der Schule, zu Hause Verweigerung und schlechter Schlaf. Die leibliche Mutter nimmt Umgang unregelmäßig wahr; nach ausgefallenen Terminen verschärft sich Leons Verhalten. Frau Kaya vom Jugendamt bittet die Pflegeeltern bis Monatsende um eine Einschätzung zur Umgangsregelung; die Schule fordert eine Schulbegleitung. Keine Hinweise auf akute Gefährdung, aber hohe Systembelastung.`,
+`Sabine: erschöpft, führt ein Vorfallstagebuch, fürchtet zu versagen, wünscht sich mehr Ernstnehmen von Thomas. Thomas: relativiert ("der Junge braucht Zeit"), erlebt das Tagebuch als Problemsuche, zieht sich zurück, ärgert sich über Forderungen des Helfersystems.`,
+``,
+`Eingangsszene:`,
+`Sabine: "Ich habe alles aufgeschrieben, jede Woche. Es wird nicht besser, es wird mehr. Und wenn die Schule jetzt auch noch Druck macht, weiß ich nicht, wie lange ich das noch schaffe."`,
+`Thomas: "Jetzt übertreib doch nicht. Er ist sieben. Bei uns zu Hause ist es doch meistens in Ordnung — sie redet alles schlechter, als es ist."`,
+`Sabine: "Meistens in Ordnung? Du bist ja auch nie da, wenn es knallt. Frau Kaya will bis Ende des Monats eine Einschätzung. Von uns beiden."`,
+`Thomas lehnt sich zurück und schaut aus dem Fenster. Sabine schiebt mir das Tagebuch über den Tisch.`,
+``,
+`Spielregeln: Übernimm Sabine und Thomas realistisch und bleibe in den Rollen; auf meinen Wunsch kannst Du zusätzlich ein kurzes Telefonat mit Frau Kaya (Jugendamt) simulieren. Reagiere auf meine konkreten Interventionen — weder künstlich leicht noch grundsätzlich erfolglos. Halte die Mehrebenen-Spannung (Paar, Kind, Herkunftssystem, Helfersystem) aufrecht, ohne sie künstlich zu eskalieren. Keine fachliche Hilfestellung während der Simulation, außer ich bitte um eine Pause. Erfinde keine Gewalt- oder Missbrauchsgeschichte; auf Sicherheits- und Kindeswohlfragen antworte differenziert und ermögliche eine angemessene Klärung. Beende nach einem sinnvollen Lernabschnitt und werte dann strukturiert aus: erkennbare Stärken, vermutete Wirkung, fachliche Einordnung (v. a. Ebenen-Priorisierung und Auftragstrennung: Beratung der Pflegeeltern vs. Einschätzung für das Jugendamt), mögliche blinde Flecken, alternative Hypothesen, nächster Entwicklungsschritt.`,
+``,
+iv ? `Meine erste Intervention im Wortlaut:\n"${iv}"` : `Frage mich zu Beginn: "Wie steigst Du ein — und mit wem arbeitest Du zuerst?"`
+  ].join("\n");
+  openModal("Simulations-Prompt für Claude (Fall 02)", "In einen Claude-Chat einfügen — die Simulation startet direkt mit der Eingangsszene.", p, { file: "simulations-prompt-fall02.txt" });
+});
+
+/* ---------- Fallgenerator ---------- */
+$("btnGen").addEventListener("click", () => {
+  const focus = $("genFocus").value;
+  const level = $("genLevel").value;
+  const p = [
+`Erstelle mir einen NEUEN, vollständig erfundenen Übungsfall für meine systemische Lernumgebung ("Lerncoach"). Schwerpunkt: ${focus}. Herausforderung: ${level}.`,
+``,
+`Kontext zu mir: Familientherapeut, begleite zehn Pflegefamilien mit sechzehn Kindern (1–9 Jahre), prüfe Bewerberpaare für Erziehungsstellen, arbeite eng mit Jugendämtern. Stärken: Auftragsklärung, Gesprächssteuerung. Entwicklungsfelder: eskalierte Paarkonflikte, hoch belastete Familiensysteme. Bevorzugte Perspektiven: lösungsfokussiert, narrativ, strukturell, mehrgenerational, hypnosystemisch.`,
+``,
+`Baue den Fall exakt in dieser Struktur:`,
+`1. SETTING — Wer ist beteiligt (erfundene Namen, Alter), wer hat den Termin veranlasst, institutioneller Kontext, Stand der Sicherheitslage (zu Beginn nicht abschließend beurteilbar, aber ohne erfundene Gewaltgeschichte).`,
+`2. SICHTWEISEN ZU BEGINN — pro Person 3 Stichpunkte (Erleben, Wunsch an die Beratung, typisches Reaktionsmuster).`,
+`3. EINGANGSSZENE — 4–6 wörtliche Repliken, die mitten in die Dynamik führen, plus eine Regieanweisung am Ende.`,
+`4. ROLLENANWEISUNG — Du übernimmst die Beteiligten realistisch, reagierst auf meine konkreten Interventionen (weder künstlich leicht noch grundsätzlich erfolglos), gibst während der Simulation keine fachliche Hilfestellung außer auf meine Bitte, und antwortest auf Sicherheitsfragen differenziert.`,
+`5. STARTSIGNAL — Gib nur die Eingangsszene wieder und frage: "Wie lautet Deine erste Intervention im Wortlaut?"`,
+``,
+`Nach einem sinnvollen Lernabschnitt beende die Simulation und werte qualitativ aus: erkennbare Stärken, vermutete Wirkung meiner Interventionen, fachliche Einordnung, mögliche blinde Flecken, alternative Hypothesen und Vorgehensweisen, nächster Entwicklungsschritt. Schlage mir zum Schluss konkrete Ergänzungen für mein lernstand.md und meine Kompetenzmatrix vor (nur auf Basis tatsächlich gezeigten Verhaltens). Bestätige mich nicht pauschal.`
+  ].join("\n");
+  openModal("Fallgenerator-Prompt für Claude", "In einen Claude-Chat einfügen — Claude erstellt den neuen Fall und startet direkt die Simulation.", p, { file: "fallgenerator-prompt.txt" });
 });
 
 /* ---------- Init ---------- */
