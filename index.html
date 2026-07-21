@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Lerncoach</title>
+<meta name="description" content="Systemischer Lerncoach — persönliche Lernumgebung für Familien- und Paarberatung">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f6f7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lerncoach">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f6f7fa;
+    --page-tint: #e9eef8;
+    --surface: #ffffff;
+    --surface-2: #f1f3f7;
+    --glass: rgba(255,255,255,0.72);
+    --ink: #101319;
+    --ink-2: #4d5563;
+    --muted: #8a919e;
+    --grid: #e6e8ee;
+    --baseline: #c9cdd6;
+    --border: rgba(16,19,25,0.07);
+    --shadow: 0 1px 2px rgba(16,24,40,.04), 0 10px 30px rgba(16,24,40,.07);
+    --shadow-soft: 0 1px 2px rgba(16,24,40,.03), 0 4px 14px rgba(16,24,40,.05);
+    --accent: #2a78d6;
+    --accent-2: #4a3aa7;
+    --accent-deep: #1c5cab;
+    --accent-soft: #e3edfa;
+    --grad: linear-gradient(135deg, #2a78d6, #4a3aa7);
+    --good: #0ca30c;
+    --good-text: #006300;
+    --critical: #d03b3b;
+    --mara: #eb6834;
+    --alex: #2a78d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --page: #0f1115;
+      --page-tint: #131a28;
+      --surface: #171a21;
+      --surface-2: #21252e;
+      --glass: rgba(23,26,33,0.72);
+      --ink: #f4f5f7;
+      --ink-2: #b8bdc7;
+      --muted: #858b96;
+      --grid: #262a33;
+      --baseline: #3a3f4a;
+      --border: rgba(255,255,255,0.08);
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+      --shadow-soft: 0 1px 2px rgba(0,0,0,.25), 0 4px 14px rgba(0,0,0,.25);
+      --accent: #3987e5;
+      --accent-2: #9085e9;
+      --accent-deep: #86b6ef;
+      --accent-soft: #14243d;
+      --grad: linear-gradient(135deg, #3987e5, #7a6ee0);
+      --good-text: #0ca30c;
+      --mara: #d95926;
+      --alex: #3987e5;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #0f1115; --page-tint: #131a28; --surface: #171a21; --surface-2: #21252e;
+    --glass: rgba(23,26,33,0.72); --ink: #f4f5f7; --ink-2: #b8bdc7; --muted: #858b96;
+    --grid: #262a33; --baseline: #3a3f4a; --border: rgba(255,255,255,0.08);
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+    --shadow-soft: 0 1px 2px rgba(0,0,0,.25), 0 4px 14px rgba(0,0,0,.25);
+    --accent: #3987e5; --accent-2: #9085e9; --accent-deep: #86b6ef; --accent-soft: #14243d;
+    --grad: linear-gradient(135deg, #3987e5, #7a6ee0);
+    --good-text: #0ca30c; --mara: #d95926; --alex: #3987e5;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, system-ui, "Segoe UI", sans-serif;
+    background: var(--page);
+    background-image: radial-gradient(1100px 480px at 50% -140px, var(--page-tint), transparent 70%);
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 701px) { body { padding-bottom: 40px; } }
+  /* ---------- Header ---------- */
+  header.app {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
+    border-bottom: 1px solid var(--border);
+    padding: calc(10px + env(safe-area-inset-top)) 18px 10px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .logo {
+    width: 34px; height: 34px; border-radius: 9px; flex: none;
+    background: var(--grad);
+    display: grid; place-items: center;
+    box-shadow: 0 3px 10px rgba(42,120,214,.35);
+  }
+  .logo svg { width: 20px; height: 20px; }
+  header.app h1 { font-size: 16.5px; margin: 0; font-weight: 700; letter-spacing: -0.02em; }
+  header.app .sub { color: var(--muted); font-size: 11.5px; margin-top: -1px; }
+  header.app .spacer { flex: 1; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px; font-weight: 550;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: var(--shadow-soft);
+    transition: transform .1s, box-shadow .15s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn.primary { background: var(--grad); border: none; color: #fff; }
+  .btn.small { padding: 4px 11px; font-size: 12px; box-shadow: none; }
+  .btn.icon { padding: 7px 10px; }
+  @media (max-width: 700px) { .hide-m { display: none; } }
+  /* ---------- Navigation ---------- */
+  nav.tabs {
+    position: sticky; top: calc(55px + env(safe-area-inset-top)); z-index: 39;
+    display: flex; gap: 6px; padding: 10px 16px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  nav.tabs button {
+    border: 1px solid var(--border); background: var(--glass);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    color: var(--ink-2); border-radius: 999px;
+    padding: 7px 15px; font-size: 13px; font-weight: 550; cursor: pointer;
+    white-space: nowrap; font-family: inherit; box-shadow: var(--shadow-soft);
+    display: flex; align-items: center; gap: 7px;
+  }
+  nav.tabs button svg { width: 15px; height: 15px; opacity: .75; }
+  nav.tabs button.active { background: var(--grad); border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgba(42,120,214,.35); }
+  nav.tabs button.active svg { opacity: 1; }
+  @media (max-width: 700px) {
+    nav.tabs {
+      top: auto; bottom: 0; position: fixed; left: 0; right: 0;
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+      border-top: 1px solid var(--border);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      justify-content: flex-start;
+    }
+    nav.tabs button { flex: 1; min-width: 0; justify-content: center; flex-direction: column; gap: 3px; padding: 6px 0; font-size: 9.5px; letter-spacing: -0.01em; border: none; background: none; box-shadow: none; border-radius: 12px; }
+    nav.tabs button span { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    nav.tabs button svg { width: 21px; height: 21px; }
+    nav.tabs button.active { background: var(--accent-soft); color: var(--accent-deep); box-shadow: none; }
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 20px 18px 60px; }
+  section.tabpane { display: none; animation: fadein .25s ease; }
+  section.tabpane.active { display: block; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  h2 { font-size: 23px; margin: 6px 0 4px; letter-spacing: -0.025em; font-weight: 700; }
+  h3 { font-size: 16px; margin: 24px 0 10px; letter-spacing: -0.015em; }
+  .lede { color: var(--ink-2); margin: 0 0 18px; font-size: 14px; max-width: 72ch; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-soft);
+  }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .tile {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 14px 17px; box-shadow: var(--shadow-soft);
+  }
+  .tile .k { font-size: 11.5px; color: var(--muted); margin-bottom: 3px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .tile .v { font-size: 24px; font-weight: 750; letter-spacing: -0.02em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
+  .tile .d { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+  /* Kompetenz-Stepper */
+  .komp { border-top: 1px solid var(--grid); padding: 14px 0; }
+  .komp:first-of-type { border-top: none; }
+  .komp .row1 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .komp .name { font-weight: 650; font-size: 14.5px; letter-spacing: -0.01em; }
+  .komp .orig { font-size: 12px; color: var(--muted); }
+  .steps { display: flex; gap: 5px; margin: 8px 0 5px; }
+  .step {
+    flex: 1; height: 12px; border-radius: 6px;
+    background: var(--surface-2); border: 1px solid var(--grid);
+    cursor: pointer; padding: 0; transition: background .15s;
+  }
+  .step.on { background: var(--grad); border-color: transparent; }
+  .step:hover { border-color: var(--accent); }
+  .steplabels { display: flex; gap: 5px; font-size: 10.5px; color: var(--muted); }
+  .steplabels span { flex: 1; text-align: center; }
+  .steplabels span.cur { color: var(--accent-deep); font-weight: 650; }
+  .komp .next { font-size: 12.5px; color: var(--ink-2); margin-top: 6px; }
+  .komp .next b { color: var(--ink); font-weight: 600; }
+  .komp .unobs { font-size: 12px; color: var(--muted); font-style: italic; }
+  /* Lernplan */
+  .goal { margin-bottom: 8px; }
+  .goal .ghead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .goal .ghead h4 { margin: 0; font-size: 14.5px; letter-spacing: -0.01em; }
+  .meter { flex: 1; min-width: 120px; height: 9px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+  .meter > div { height: 100%; background: var(--grad); border-radius: 5px; transition: width .3s; }
+  .meter-label { font-size: 12px; color: var(--muted); min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+  ul.checks { list-style: none; padding: 0; margin: 4px 0 14px; }
+  ul.checks li { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; }
+  ul.checks input[type=checkbox] { margin-top: 3px; accent-color: var(--accent); width: 17px; height: 17px; }
+  ul.checks label { cursor: pointer; }
+  ul.checks li.done label { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--baseline); }
+  /* Tabellen */
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  th { color: var(--muted); font-weight: 650; font-size: 11.5px; text-transform: uppercase; letter-spacing: .03em; }
+  .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  /* Formulare */
+  textarea, input[type=text], input[type=date], select {
+    width: 100%; font-family: inherit; font-size: 15px;
+    background: var(--surface-2); color: var(--ink);
+    border: 1px solid transparent; border-radius: 12px;
+    padding: 10px 13px;
+  }
+  textarea { min-height: 68px; resize: vertical; }
+  textarea:focus, input:focus, select:focus { outline: none; border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .field { margin-bottom: 13px; }
+  .field > label { display: block; font-size: 13px; font-weight: 650; margin-bottom: 5px; letter-spacing: -0.01em; }
+  .field .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+  /* Dialogszene */
+  .scene { display: flex; flex-direction: column; gap: 9px; margin: 10px 0; }
+  .bubble { max-width: 82%; padding: 10px 14px; border-radius: 16px; background: var(--surface-2); font-size: 14.5px; }
+  .bubble .who { font-size: 11px; font-weight: 750; margin-bottom: 2px; text-transform: uppercase; letter-spacing: .05em; }
+  .bubble.mara { align-self: flex-start; border-bottom-left-radius: 5px; }
+  .bubble.mara .who { color: var(--mara); }
+  .bubble.alex { align-self: flex-end; border-bottom-right-radius: 5px; background: var(--accent-soft); }
+  .bubble.alex .who { color: var(--alex); }
+  .bubble.beide { align-self: center; text-align: center; font-style: italic; color: var(--ink-2); background: none; border: 1px dashed var(--baseline); }
+  /* Hinweise */
+  .note { border-left: 3px solid var(--accent); background: var(--surface); border-radius: 6px 16px 16px 6px; padding: 12px 15px; font-size: 13.5px; color: var(--ink-2); margin: 14px 0; box-shadow: var(--shadow-soft); }
+  .note.safety { border-left-color: var(--critical); }
+  .note b { color: var(--ink); }
+  /* Accordion */
+  details { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); margin-bottom: 9px; box-shadow: var(--shadow-soft); }
+  details > summary { cursor: pointer; padding: 13px 16px; font-weight: 650; font-size: 14px; list-style: none; display: flex; align-items: center; gap: 10px; letter-spacing: -0.01em; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::after { content: "›"; color: var(--muted); font-size: 17px; margin-left: auto; transform: rotate(90deg); transition: transform .15s; }
+  details[open] > summary::after { transform: rotate(-90deg); }
+  details .body { padding: 0 16px 14px; color: var(--ink-2); font-size: 14px; }
+  details .body p { margin: 6px 0; }
+  blockquote { margin: 10px 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 6px 12px 12px 6px; font-style: italic; color: var(--ink-2); }
+  .tag { display: inline-grid; place-items: center; width: 24px; height: 24px; font-size: 12px; font-weight: 750; border-radius: 8px; background: var(--grad); color: #fff; flex: none; }
+  /* Perspektiven-Karten */
+  .pcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 13px; }
+  .pcard { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow-soft); position: relative; overflow: hidden; }
+  .pcard::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--pc, var(--accent)); }
+  .pcard h4 { margin: 2px 0 6px; font-size: 15.5px; letter-spacing: -0.01em; }
+  .pcard .lbl { font-size: 10.5px; font-weight: 750; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: 10px; }
+  .pcard p { margin: 2px 0; font-size: 13.5px; color: var(--ink-2); }
+  /* Flashcards */
+  .fcwrap { max-width: 560px; margin: 0 auto; }
+  .fcmeta { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+  .fcard {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+    min-height: 260px; padding: 30px 30px; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: center; text-align: center;
+    box-shadow: var(--shadow);
+    position: relative; overflow: hidden;
+  }
+  .fcard::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--grad); }
+  .fcard .cat { font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: .07em; color: var(--accent-deep); margin-bottom: 14px; }
+  .fcard .q { font-size: 18px; font-weight: 650; letter-spacing: -0.015em; }
+  .fcard .a { font-size: 15px; color: var(--ink-2); text-align: left; }
+  .fcard .a b { color: var(--ink); }
+  .fcard .flip { margin-top: 18px; font-size: 12px; color: var(--muted); }
+  .fcnav { display: flex; gap: 9px; justify-content: center; margin-top: 16px; }
+  /* Modal */
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10,12,16,0.5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); z-index: 100; align-items: center; justify-content: center; padding: 18px; }
+  .modal-bg.open { display: flex; }
+  .modal { background: var(--surface); border-radius: 22px; max-width: 760px; width: 100%; max-height: 86vh; display: flex; flex-direction: column; border: 1px solid var(--border); box-shadow: var(--shadow); }
+  .modal header { padding: 15px 20px; border-bottom: 1px solid var(--grid); display: flex; align-items: center; gap: 10px; }
+  .modal header h3 { margin: 0; font-size: 15.5px; flex: 1; letter-spacing: -0.01em; }
+  .modal .mbody { padding: 14px 20px; overflow: auto; }
+  .modal textarea { min-height: 300px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; white-space: pre; }
+  .modal footer { padding: 13px 20px calc(13px + env(safe-area-inset-bottom)); border-top: 1px solid var(--grid); display: flex; gap: 9px; justify-content: flex-end; flex-wrap: wrap; }
+  .copyok { color: var(--good-text); font-size: 13px; align-self: center; display: none; font-weight: 600; }
+  .fallen li { margin-bottom: 6px; }
+  .stufenlegende { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 8px 0 2px; }
+  .savedot { font-size: 11.5px; color: var(--muted); display: none; }
+  footer.app { text-align: center; color: var(--muted); font-size: 12px; padding: 16px 20px 6px; }
+</style>
+</head>
+<body>
+
+<header class="app">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+      <circle cx="9" cy="12" r="5.2"/><circle cx="15" cy="12" r="5.2"/>
+    </svg>
+  </div>
+  <div>
+    <h1>Lerncoach</h1>
+    <div class="sub">Systemische Familien- &amp; Paarberatung</div>
+  </div>
+  <div class="spacer"></div>
+  <span class="savedot" id="saveDot">gespeichert ✓</span>
+  <button class="btn hide-m" id="btnBackup">Sichern / Laden</button>
+  <button class="btn primary" id="btnExport">Export</button>
+  <button class="btn icon" id="btnTheme" title="Hell/Dunkel" aria-label="Design umschalten">◐</button>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="dash" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Start</span></button>
+  <button data-tab="training"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Training</span></button>
+  <button data-tab="simulation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Fall</span></button>
+  <button data-tab="methoden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Methoden</span></button>
+  <button data-tab="karten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="16" height="13" rx="2"/><path d="M22 5v13"/></svg><span>Karten</span></button>
+  <button data-tab="reflexion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span>Reflexion</span></button>
+</nav>
+
+<main>
+
+<!-- ============ DASHBOARD ============ -->
+<section class="tabpane active" id="pane-dash">
+  <h2>Übersicht</h2>
+  <p class="lede">Dein Lernstand auf einen Blick. Kompetenzstufen änderst Du per Tipp auf die Balken — aber erst, wenn konkrete Beobachtungen aus Übungen oder Simulationen vorliegen.</p>
+
+  <div class="tiles">
+    <div class="tile"><div class="k">Einheiten</div><div class="v" id="tileUnits">0</div><div class="d" id="tileUnitsD">seit 20.07.2026</div></div>
+    <div class="tile"><div class="k">Lernschritte</div><div class="v" id="tileSteps">0 / 12</div><div class="d">Ziele A &amp; B</div></div>
+    <div class="tile"><div class="k">Phase</div><div class="v" style="font-size:15px;-webkit-text-fill-color:var(--ink);color:var(--ink)" id="tilePhase">Standortbestimmung abgeschlossen</div><div class="d" id="tilePhaseD">noch keine Trainingseinheit ausgewertet</div></div>
+    <div class="tile"><div class="k">Nächster Schritt</div><div class="v" style="font-size:15px;-webkit-text-fill-color:var(--ink);color:var(--ink)">Training 01 starten</div><div class="d">Eskalierter Paarkonflikt → Simulation Mara &amp; Alex</div></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Kompetenzmatrix</h3>
+    <p class="lede" style="margin-bottom:6px">Entwicklungsorientierung, keine Benotung. Eine Stufe wird erst verändert, wenn beobachtbares Verhalten vorliegt.</p>
+    <div class="stufenlegende"><span>1 · Grundgelegt</span><span>2 · Anwendbar</span><span>3 · Stabil</span><span>4 · Integrativ</span><span>— · noch zu beobachten</span></div>
+    <div id="kompList"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Lernplan</h3>
+    <div id="planList"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Sitzungsprotokoll</h3>
+    <div class="tablewrap"><table id="logTable">
+      <thead><tr><th>Datum</th><th>Modus</th><th>Thema</th><th>zentrale Beobachtung</th><th>nächster Schritt</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <h3>Neue Einheit protokollieren</h3>
+    <div class="grid2">
+      <div class="field"><label>Datum</label><input type="date" id="logDate"></div>
+      <div class="field"><label>Modus</label><select id="logMode"><option>Training</option><option>Fallsimulation</option><option>Lernkurs</option><option>Fallreflexion</option><option>Standortbestimmung</option></select></div>
+    </div>
+    <div class="field"><label>Thema</label><input type="text" id="logTopic" placeholder="z. B. Erste Intervention bei eskaliertem Paarkonflikt"></div>
+    <div class="field"><label>Zentrale Beobachtung</label><textarea id="logObs" placeholder="konkret und datiert — gezeigtes Verhalten, nicht nur Selbsteinschätzung"></textarea></div>
+    <div class="field"><label>Nächster Schritt</label><input type="text" id="logNext" placeholder="klein und überprüfbar"></div>
+    <button class="btn primary" id="logAdd">Einheit eintragen</button>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Offene Lernfragen</h3>
+    <ul class="checks" id="qList"></ul>
+    <div class="field" style="display:flex; gap:8px">
+      <input type="text" id="qNew" placeholder="Neue Lernfrage …" style="flex:1">
+      <button class="btn" id="qAdd">Hinzufügen</button>
+    </div>
+  </div>
+
+  <div class="note"><b>Fachliche Grenzen:</b> Diese Lernumgebung ersetzt keine Weiterbildung, Lehrsupervision, Therapie oder kollegiale Fachberatung. Bei Hinweisen auf Gewalt, Zwang, akute Gefährdung oder Kindeswohlgefährdung hat Schutzklärung Vorrang vor jeder gewöhnlichen Paar- oder Familienintervention.</div>
+</section>
+
+<!-- ============ TRAINING ============ -->
+<section class="tabpane" id="pane-training">
+  <h2>Training 01</h2>
+  <p class="lede"><b>Auftragsklärung und Steuerung unter Eskalation.</b> Ziel: Die vorhandenen Stärken in Auftragsklärung und Gesprächssteuerung unter hoher emotionaler Spannung einsetzen, ohne vorschnell zu kontrollieren oder einen gemeinsamen Auftrag zu unterstellen.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Zeitvariante wählen</h3>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; flex-direction:column">
+      <label style="display:flex;gap:9px;align-items:flex-start;cursor:pointer"><input type="radio" name="tvar" value="kurz" checked style="margin-top:4px"> <span><b>Kurz · 15–20 Min</b><br><span style="color:var(--ink-2);font-size:13.5px">Szene lesen, erste Intervention, Wirkung &amp; Risiko reflektieren</span></span></label>
+      <label style="display:flex;gap:9px;align-items:flex-start;cursor:pointer"><input type="radio" name="tvar" value="vertieft" style="margin-top:4px"> <span><b>Vertieft · 45–60 Min</b><br><span style="color:var(--ink-2);font-size:13.5px">vollständige Simulation, Aufträge, Konfliktschleife, Alternative, Transfer</span></span></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Dein Auftrag</h3>
+    <div class="field"><label>1 · Deine erste Intervention im Wortlaut</label><textarea id="trInt" placeholder="„…“ — wörtlich, wie Du es im Raum sagen würdest"></textarea></div>
+    <div class="field"><label>2 · Was möchtest Du damit erreichen?</label><textarea id="trGoal"></textarea></div>
+    <div class="field"><label>3 · Beobachtbares Zeichen einer hilfreichen Wirkung</label><textarea id="trSign" placeholder="Woran würdest Du im Verhalten von Mara und Alex erkennen, dass die Intervention wirkt?"></textarea></div>
+    <div class="field"><label>4 · Ein Risiko Deiner Intervention</label><textarea id="trRisk"></textarea></div>
+    <button class="btn primary" data-goto="simulation">Weiter zur Fallsimulation →</button>
+  </div>
+
+  <div class="card" id="trVertieft" style="display:none">
+    <h3 style="margin-top:0">Vertiefung (45–60 Min)</h3>
+    <div class="field"><label>Individuelle und gemeinsame Aufträge</label><textarea id="trAuf" placeholder="Was will Mara von der Beratung? Was will Alex? Was verlangen sie voneinander? Gibt es einen kleinsten gemeinsamen Arbeitsauftrag?"></textarea></div>
+    <div class="field"><label>Konfliktschleife zirkulär formulieren</label><textarea id="trLoop" placeholder="„Je … desto … Dieser/Diese … erhöht wiederum …“ — Handlungen verbinden, ohne Verantwortung gleichzusetzen"></textarea></div>
+    <div class="field"><label>Alternative Intervention</label><textarea id="trAlt"></textarea></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Auswertung nach der Simulation</h3>
+    <p class="lede" style="margin-bottom:8px">Gegliedert in sechs Punkte — ausfüllen nach dem Feedbackgespräch mit dem Lerncoach (Claude).</p>
+    <div class="field"><label>1 · Erkennbare Stärken</label><textarea id="ev1"></textarea></div>
+    <div class="field"><label>2 · Vermutete Wirkung der Intervention</label><textarea id="ev2"></textarea></div>
+    <div class="field"><label>3 · Fachliche Einordnung</label><textarea id="ev3"></textarea></div>
+    <div class="field"><label>4 · Mögliche blinde Flecken</label><textarea id="ev4"></textarea></div>
+    <div class="field"><label>5 · Alternative Hypothesen und Vorgehensweisen</label><textarea id="ev5"></textarea></div>
+    <div class="field"><label>6 · Nächster Entwicklungsschritt</label><textarea id="ev6"></textarea></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Transferfrage</h3>
+    <blockquote>Woran erkenne ich in meiner Praxis, dass meine Gesprächssteuerung einen sicheren Arbeitsrahmen ermöglicht — und woran, dass sie die Eigenverantwortung der Beteiligten einschränkt?</blockquote>
+    <div class="field"><textarea id="trTransfer" placeholder="Deine Antwort — gern mit einem konkreten Beispiel aus Deiner Arbeit mit Pflegefamilien"></textarea></div>
+  </div>
+</section>
+
+<!-- ============ SIMULATION ============ -->
+<section class="tabpane" id="pane-simulation">
+  <h2>Fallsimulation 01 · Mara und Alex</h2>
+  <p class="lede">Alle Namen und Merkmale sind erfunden. Mara und Alex leben seit zwölf Jahren zusammen, zwei Kinder im Schulalter. Mara hat den Termin vereinbart; beide berichten von häufigen, lauten Konflikten und zunehmendem Rückzug. Vor Beginn liegen keine ausreichenden Informationen vor, um Sicherheitsfragen abschließend zu beurteilen.</p>
+
+  <div class="pcards" style="margin-bottom:14px">
+    <div class="pcard" style="--pc: var(--mara)">
+      <h4>Mara</h4>
+      <p>· erlebt Alex als emotional abwesend und nicht verantwortlich</p>
+      <p>· möchte, dass die Beratung Alex „endlich klarmacht, was er anrichtet“</p>
+      <p>· wird dringlicher, wenn Alex schweigt oder relativiert</p>
+    </div>
+    <div class="pcard" style="--pc: var(--alex)">
+      <h4>Alex</h4>
+      <p>· erlebt Maras Gesprächsversuche als Verhöre und Vorwürfe</p>
+      <p>· ist vor allem gekommen, weil Mara mit Trennung gedroht habe</p>
+      <p>· zieht sich zurück oder reagiert sarkastisch, wenn er sich angegriffen fühlt</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Eingangsszene</h3>
+    <div class="scene">
+      <div class="bubble mara"><div class="who">Mara</div>„Sagen Sie ihm bitte gleich, dass eine Familie so nicht funktionieren kann. Er sitzt nur da und wartet, bis ich alles erledige.“</div>
+      <div class="bubble alex"><div class="who">Alex</div>„Genau deshalb wollte ich nicht mitkommen. Sie sucht nur jemanden, der bestätigt, dass ich an allem schuld bin.“</div>
+      <div class="bubble mara"><div class="who">Mara</div>„Du bist unglaublich. Nicht einmal hier kannst du einmal ehrlich sein.“</div>
+      <div class="bubble alex"><div class="who">Alex</div>„Und du kannst nicht fünf Minuten den Mund halten.“</div>
+      <div class="bubble beide">Beide wenden sich an Dich und beginnen gleichzeitig zu sprechen.</div>
+    </div>
+    <blockquote>Wie lautet Deine erste Intervention im Wortlaut?</blockquote>
+    <div class="field"><textarea id="simInt" placeholder="Deine erste Intervention — wörtlich"></textarea><div class="hint">Wird automatisch mit Deiner Eingabe im Training synchronisiert.</div></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Simulation live durchspielen</h3>
+    <p class="lede" style="margin-bottom:8px">Das Rollenspiel selbst läuft im Gespräch mit Claude: Die App stellt Dir dafür einen fertigen Prompt zusammen — mit Falldatei, Spielregeln und Deiner ersten Intervention. Einfach kopieren und in einen Claude-Chat einfügen (auf dem iPhone in die Claude-App).</p>
+    <button class="btn primary" id="btnSimPrompt">Simulations-Prompt erzeugen</button>
+    <div class="note" style="margin-bottom:0"><b>Spielregeln der Simulation:</b> Claude übernimmt Mara und Alex realistisch, reagiert auf Deine konkrete Intervention (weder künstlich leicht noch grundsätzlich erfolglos), gibt keine fachliche Hilfestellung außer auf Anforderung, erfindet keine Gewaltgeschichte — und wertet erst nach einem sinnvollen Lernabschnitt strukturiert aus.</div>
+  </div>
+
+  <div class="note safety"><b>Sicherheitsvorbehalt:</b> Konflikt ist nicht gleich Gewalt. Vor gemeinsamer Deeskalationsarbeit prüfen, ob beide frei sprechen können und ob Einschüchterung, Drohung, Kontrolle oder Gewalt eine Rolle spielen. Bei relevanten Hinweisen reicht Allparteilichkeit nicht aus — Schutz und passende Fachklärung haben Vorrang.</div>
+</section>
+
+<!-- ============ METHODEN ============ -->
+<section class="tabpane" id="pane-methoden">
+  <h2>Methoden</h2>
+  <p class="lede">Nachschlagewerk: Deeskalations-Prozesslandkarte und die integrative Landkarte der fünf systemischen Perspektiven.</p>
+
+  <h3>Deeskalation in Paarkonflikten — Prozesslandkarte</h3>
+  <details open>
+    <summary><span class="tag">1</span> Rahmen sichern</summary>
+    <div class="body">
+      <p>· Gesprächsregeln nicht abstrakt verkünden, sondern mit Arbeitsfähigkeit begründen.</p>
+      <p>· Abwertung, Drohung und Einschüchterung klar begrenzen.</p>
+      <p>· Die eigene Rolle und Entscheidungskompetenz transparent machen.</p>
+      <blockquote>„Ich möchte beide Sichtweisen verstehen. Das gelingt nicht, solange Sie sich gegenseitig abwerten. Ich stoppe an dieser Stelle und kläre mit Ihnen, ob ein Gespräch möglich ist, in dem beide ausreden und frei sprechen können.“</blockquote>
+    </div>
+  </details>
+  <details>
+    <summary><span class="tag">2</span> Tempo reduzieren</summary>
+    <div class="body">
+      <p>· kürzere Redeabschnitte</p>
+      <p>· direkte Angriffe in Selbstaussagen übersetzen lassen</p>
+      <p>· Körper- und Aktivierungssignale wahrnehmen</p>
+      <p>· Pausen gezielt einsetzen</p>
+    </div>
+  </details>
+  <details>
+    <summary><span class="tag">3</span> Schleife statt Schuld beschreiben</summary>
+    <div class="body">
+      <p>Eine zirkuläre Beschreibung verbindet Handlungen, ohne Verantwortung gleichzusetzen:</p>
+      <blockquote>„Je dringlicher Sie Kontakt einfordern, desto stärker ziehen Sie sich zurück. Dieser Rückzug erhöht wiederum den Druck. Passt diese Beschreibung für beide, oder fehlt etwas Entscheidendes?“</blockquote>
+    </div>
+  </details>
+  <details>
+    <summary><span class="tag">4</span> Auftrag differenzieren</summary>
+    <div class="body">
+      <p>· Was möchte Person A von der Beratung? Was möchte Person B?</p>
+      <p>· Was wird von der jeweils anderen Person verlangt?</p>
+      <p>· Gibt es einen kleinsten gemeinsamen Arbeitsauftrag?</p>
+      <p>· Ist Paarberatung gegenwärtig das passende Setting?</p>
+    </div>
+  </details>
+  <details>
+    <summary><span class="tag">5</span> Wirkung prüfen</summary>
+    <div class="body">
+      <p>Nach jeder Intervention beobachten:</p>
+      <p>· Sinkt oder steigt die Aktivierung? · Können beide differenzierter sprechen?</p>
+      <p>· Wird Verantwortung klarer oder diffuser? · Entsteht Wahlmöglichkeit?</p>
+      <p>· Wird eine Person leiser, weil sie sich sicherer fühlt — oder weil sie eingeschüchtert ist?</p>
+    </div>
+  </details>
+
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin-top:0">Häufige Fallen</h3>
+    <ul class="fallen" style="color:var(--ink-2); font-size:14px; padding-left:20px; margin:6px 0">
+      <li>zu früh nach einem gemeinsamen Ziel suchen</li>
+      <li>Symmetrie behaupten, obwohl Macht und Verantwortung ungleich verteilt sind</li>
+      <li>die Sitzung so stark kontrollieren, dass keine Eigenverantwortung erkennbar bleibt</li>
+      <li>Inhalte klären wollen, obwohl zuerst der Interaktionsrahmen bearbeitet werden muss</li>
+      <li>eine attraktive systemische Hypothese mit einer gesicherten Tatsache verwechseln</li>
+    </ul>
+  </div>
+
+  <h3>Integrative Landkarte — fünf Perspektiven</h3>
+  <p class="lede" style="margin-bottom:10px">Keine austauschbaren Techniken: Jede Perspektive lenkt Aufmerksamkeit auf andere Unterschiede. Auswahl nach Auftrag, Kontext, Prozesszeitpunkt, Sicherheit und beobachteter Wirkung.</p>
+  <div class="pcards" id="perspCards"></div>
+
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin-top:0">Integrative Auswahlhilfe — vor jeder Intervention kurz prüfen</h3>
+    <ol style="color:var(--ink-2); font-size:14px; margin:6px 0; padding-left:22px">
+      <li>Was ist der aktuelle Auftrag?</li>
+      <li>Ist ausreichende Sicherheit für das geplante Vorgehen vorhanden?</li>
+      <li>Welche Dynamik ist beobachtbar — und was ist lediglich meine Hypothese?</li>
+      <li>Welche Perspektive eröffnet jetzt einen relevanten Unterschied?</li>
+      <li>Welche Nebenwirkung könnte die Intervention haben?</li>
+      <li>Woran prüfe ich ihre Wirkung?</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Beispiel: Eskalierter Paarkonflikt</h3>
+    <p style="color:var(--ink-2); font-size:14px; margin:4px 0"><b>Strukturell:</b> Sequenz und Unterbrechungsmöglichkeiten sichtbar machen. · <b>Hypnosystemisch:</b> eigene Aktivierung regulierbar machen. · <b>Narrativ:</b> das Eskalationsmuster externalisieren, ohne Verantwortung zu leugnen. · <b>Lösungsfokussiert:</b> Ausnahmen erkunden, sobald ausreichend Kontakt besteht. · <b>Mehrgenerational:</b> Loyalitäten nur vertiefen, wenn sie zu Auftrag und Prozesszeitpunkt passen.</p>
+  </div>
+</section>
+
+<!-- ============ KARTEIKARTEN ============ -->
+<section class="tabpane" id="pane-karten">
+  <h2>Karteikarten</h2>
+  <p class="lede">Zum Wiederholen zwischendurch — Karte antippen zum Umdrehen. Perspektiven, Deeskalationsschritte, Fallen und Entwicklungsstufen.</p>
+  <div class="fcwrap">
+    <div class="fcmeta"><span id="fcPos">1 / 1</span><span id="fcCat"></span><button class="btn small" id="fcShuffle">Mischen</button></div>
+    <div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Karteikarte — antippen zum Umdrehen"></div>
+    <div class="fcnav">
+      <button class="btn" id="fcPrev">← Zurück</button>
+      <button class="btn primary" id="fcFlip">Umdrehen</button>
+      <button class="btn" id="fcNext">Weiter →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFLEXION ============ -->
+<section class="tabpane" id="pane-reflexion">
+  <h2>Reflexion &amp; Transfer</h2>
+  <p class="lede">Transferlog für die Verbindung von Training und Praxis sowie die systemische Fallreflexion. <b>Keine identifizierenden Falldaten eintragen</b> — ausschließlich anonymisierte Angaben und Pseudonyme.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Transferlog</h3>
+    <div class="tablewrap"><table id="tlTable">
+      <thead><tr><th>Datum</th><th>Situation</th><th>erprobte Fähigkeit</th><th>beobachtete Wirkung</th><th>eigene Resonanz</th><th>beibehalten / verändern</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <h3>Neuer Eintrag</h3>
+    <div class="grid2">
+      <div class="field"><label>Datum</label><input type="date" id="tlDate"></div>
+      <div class="field"><label>Situation (anonymisiert)</label><input type="text" id="tlSit" placeholder="z. B. Beratungsgespräch Pflegeeltern, Thema Aggression"></div>
+    </div>
+    <div class="field"><label>Bewusst erprobte Fähigkeit</label><input type="text" id="tlSkill"></div>
+    <div class="field"><label>Beobachtete Wirkung</label><textarea id="tlEffect"></textarea></div>
+    <div class="grid2">
+      <div class="field"><label>Eigene Resonanz</label><input type="text" id="tlRes"></div>
+      <div class="field"><label>Was ich beibehalte oder verändere</label><input type="text" id="tlKeep"></div>
+    </div>
+    <button class="btn primary" id="tlAdd">Eintrag hinzufügen</button>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Kurze Wochenreflexion</h3>
+    <div class="field"><label>Wo blieb ich unter Spannung handlungsfähig?</label><textarea id="wr1"></textarea></div>
+    <div class="field"><label>Wo wurde ich zu schnell, zu steuernd oder zu zurückhaltend?</label><textarea id="wr2"></textarea></div>
+    <div class="field"><label>Welche alternative Hypothese hat meinen Blick erweitert?</label><textarea id="wr3"></textarea></div>
+    <div class="field"><label>Welche Intervention möchte ich wiederholen?</label><textarea id="wr4"></textarea></div>
+    <div class="field"><label>Wo brauche ich Fachberatung, Supervision oder klare Abgrenzung?</label><textarea id="wr5"></textarea></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Systemische Fallreflexion</h3>
+    <p class="lede" style="margin-bottom:8px">Die neun Schritte der Vorlage als Formular. Über den Export landet die ausgefüllte Reflexion in Deinem Vault.</p>
+    <div class="field"><label>1 · Anlass und Kontext</label><textarea id="fr1" placeholder="Wer hat die Beratung veranlasst? Institutioneller und rechtlicher Kontext? Wer ist beteiligt, wer fehlt, wer erwartet etwas?"></textarea></div>
+    <div class="field"><label>2 · Beobachtungen (ohne Interpretation)</label><textarea id="fr2" placeholder="Was wurde konkret gesehen oder gehört?"></textarea></div>
+    <div class="field"><label>3 · Aussagen und Perspektiven</label><textarea id="fr3" placeholder="Pro Person/System: eigene Beschreibung · gewünschte Veränderung · vermuteter Auftrag"></textarea></div>
+    <div class="field"><label>4 · Eigene Bewertungen und Resonanzen</label><textarea id="fr4" placeholder="Welche Bewertungen entstehen bei mir? Was spüre ich? Zu welcher Handlung drängt mich das?"></textarea></div>
+    <div class="field"><label>5 · Risiken und Schutzfaktoren</label><textarea id="fr5" placeholder="Hinweise auf Gefährdung · Schutzfaktoren · notwendige Klärungen · eigene Zuständigkeit und Grenzen"></textarea></div>
+    <div class="field"><label>6 · Alternative systemische Hypothesen</label><textarea id="fr6" placeholder="Pro Hypothese: passende Beobachtungen · was sie ausblenden könnte · hilfreiche Prüffrage"></textarea></div>
+    <div class="field"><label>7 · Perspektivenvergleich</label><textarea id="fr7" placeholder="lösungsfokussiert · narrativ · strukturell · mehrgenerational · hypnosystemisch"></textarea></div>
+    <div class="field"><label>8 · Auswahl einer Intervention</label><textarea id="fr8" placeholder="Auftrag · gewählte Perspektive · Intervention · erwarteter Nutzen · mögliches Risiko · beobachtbares Wirkungskriterium"></textarea></div>
+    <div class="field"><label>9 · Nächster kleiner Schritt</label><textarea id="fr9" placeholder="Was ist gegenwärtig bearbeitbar, verantwortbar und überprüfbar?"></textarea></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Sichern &amp; Übertragen</h3>
+    <p class="lede" style="margin-bottom:10px">Dein Stand wird automatisch auf diesem Gerät gespeichert. Zum Übertragen zwischen Mac und iPhone — oder in Deinen Obsidian-Vault — nutze Export und Sicherung.</p>
+    <div style="display:flex; gap:9px; flex-wrap:wrap">
+      <button class="btn primary" id="btnExport2">Markdown-Export für Obsidian</button>
+      <button class="btn" id="btnBackup2">Stand sichern / laden (JSON)</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="app">Systemischer Lerncoach · ergänzt den Obsidian-Vault „systemischer-coach" · ersetzt keine Supervision oder Weiterbildung</footer>
+
+<!-- Modal -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <header><h3 id="modalTitle">Export</h3><button class="btn small" id="modalClose">Schließen</button></header>
+    <div class="mbody">
+      <p id="modalHint" style="font-size:13px; color:var(--ink-2); margin:0 0 10px"></p>
+      <textarea id="modalText" spellcheck="false"></textarea>
+    </div>
+    <footer>
+      <span class="copyok" id="copyOk">✓ Kopiert</span>
+      <button class="btn" id="modalLoad" style="display:none">Aus Textfeld wiederherstellen</button>
+      <button class="btn primary" id="modalCopy">Kopieren</button>
+      <button class="btn" id="modalDownload">Herunterladen</button>
+    </footer>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ---------- Daten ---------- */
+const STUFEN = ["Grundgelegt","Anwendbar","Stabil","Integrativ"];
+const state = {
+  version: 1,
+  kompetenzen: [
+    { name:"Auftragsklärung", orig:"Anwendbar bis stabil", level:2, next:"konkurrierende Aufträge in Eskalation sichtbar machen, ohne vorschnell einen gemeinsamen Auftrag zu setzen" },
+    { name:"Gesprächssteuerung", orig:"Anwendbar bis stabil", level:2, next:"unter hoher Emotionalität strukturieren und zugleich Eigenverantwortung erhalten" },
+    { name:"Hypothesenbildung", orig:"noch zu beobachten", level:0, next:"mindestens drei alternative, zirkuläre Hypothesen bilden und als vorläufig kennzeichnen" },
+    { name:"Allparteilichkeit und Positionierung", orig:"noch zu beobachten", level:0, next:"Koalitionsangebote erkennen und zugleich Schutzgrenzen klar benennen" },
+    { name:"Deeskalation", orig:"Entwicklungsfokus", level:0, next:"Tempo, Redeform und Interaktionsrahmen bewusst verändern und Wirkung prüfen" },
+    { name:"Arbeit mit Paaren", orig:"Entwicklungsfokus", level:0, next:"Aufträge, Eskalationsmuster und Sicherheitslage differenziert erfassen" },
+    { name:"Arbeit mit hoch belasteten Familien", orig:"Entwicklungsfokus", level:0, next:"Systemebenen priorisieren, ohne Komplexität zu stark zu reduzieren" },
+    { name:"Integrative Methodenwahl", orig:"Grundgelegt bis anwendbar", level:1, next:"Ansatz, Intervention, Nutzen und Grenze nachvollziehbar verbinden" },
+    { name:"Nutzung eigener Resonanz", orig:"noch zu beobachten", level:0, next:"Resonanz als Hypothesenquelle nutzen und durch Rückfragen prüfen" },
+    { name:"Professionelle Grenzreflexion", orig:"in Entwicklung", level:0, next:"Entwicklungs-, Kompetenz- und Schutzgrenze an einem Fall unterscheiden" }
+  ],
+  plan: [
+    { title:"Ziel A · Sicherheit in eskalierten Paarkonflikten", steps:[
+      "erste Intervention in einer eskalierten Eingangsszene",
+      "zirkuläre Beschreibung der Konfliktschleife",
+      "Auftragslandkarte für beide Partner und das Beziehungssystem",
+      "Unterbrechen, verlangsamen und fokussieren",
+      "Umgang mit Abwertung, Rückzug und Koalitionsangeboten",
+      "mehrteilige Fallsimulation mit Auswertung" ], done:[false,false,false,false,false,false] },
+    { title:"Ziel B · Orientierung in hoch belasteten Familiensystemen", steps:[
+      "Mehr-Ebenen-Fallkarte erstellen",
+      "Beobachtung, Aussage, Bewertung und Hypothese trennen",
+      "strukturelle und mehrgenerationale Perspektiven vergleichen",
+      "Ressourcen unter Belastung konkretisieren",
+      "Helfersystem und mögliche Auftragskonflikte analysieren",
+      "Fallreflexion mit begründeter Interventionswahl" ], done:[false,false,false,false,false,false] }
+  ],
+  log: [
+    { date:"2026-07-20", mode:"Standortbestimmung", topic:"Lernprofil", obs:"Ausgangslage und Ziele geklärt", next:"erste Paarsimulation" }
+  ],
+  fragen: [
+    { t:"Wie positioniere ich mich, wenn beide Personen mich für ihre jeweilige Sicht gewinnen wollen?", done:false },
+    { t:"Wie viel Struktur ist unter Eskalation hilfreich, bevor sie als Kontrolle erlebt wird?", done:false },
+    { t:"Wie erkenne und bearbeite ich meine eigene Aktivierung im Gespräch?", done:false }
+  ],
+  felder: {},
+  transfer: []
+};
+
+const PERSP = [
+  { n:"Lösungsfokussiert", c:"#2a78d6", att:"Ausnahmen, Ressourcen, gewünschte Zukunft, nächste Schritte", q:"„Woran würden Sie morgen zuerst merken, dass sich etwas verbessert?“", plus:"eröffnet Handlungsfähigkeit und konkrete Unterschiede", minus:"kann Belastung oder Verletzung übergehen, wenn zu früh auf Lösung fokussiert wird" },
+  { n:"Narrativ", c:"#eb6834", att:"dominante Geschichten, Zuschreibungen, Ausnahmen, Autorenschaft", q:"„Wann hatte das Misstrauen weniger Einfluss auf Ihre Beziehung?“", plus:"trennt Person und Problem; erweitert Identität und Bedeutung", minus:"kann strukturelle Macht- oder Schutzfragen unterbelichten" },
+  { n:"Strukturell", c:"#1baf7a", att:"Grenzen, Hierarchien, Subsysteme, Koalitionen, Interaktionsmuster", q:"„Wer übernimmt was, wenn der Konflikt beginnt?“", plus:"macht Organisation und wiederkehrende Interaktion bearbeitbar", minus:"Gefahr normativer Vorstellungen von angemessener Familienstruktur" },
+  { n:"Mehrgenerational", c:"#eda100", att:"Loyalitäten, Aufträge, Muster, Verluste, Übergänge", q:"„Was wäre in Ihrer Herkunftsfamilie in einer solchen Situation erwartet worden?“", plus:"schafft biografische und generationale Bedeutungsräume", minus:"kann vom aktuellen Auftrag wegführen oder zu kausalen Kurzschlüssen verleiten" },
+  { n:"Hypnosystemisch", c:"#4a3aa7", att:"Aufmerksamkeitsfokus, Erleben, innere Seiten, unwillkürliche Prozesse", q:"„Welche Seite in Ihnen übernimmt, wenn der Ton schärfer wird?“", plus:"stärkt Selbststeuerung und nutzt Erleben differenziert", minus:"braucht sorgfältige Sprache; darf Verantwortung und äußere Bedingungen nicht individualisieren" }
+];
+
+/* ---------- Karteikarten ---------- */
+const CARDS = [];
+PERSP.forEach(p => {
+  CARDS.push({ cat:"Perspektive · typische Frage", q:`Welche typische Frage stellt die ${p.n.toLowerCase()}e Perspektive?`, a:`<b>${p.q}</b><br><br>Aufmerksamkeit: ${p.att}` });
+  CARDS.push({ cat:"Perspektive · Nutzen & Grenze", q:`${p.n}: Was ist der mögliche Nutzen — und wo liegt die Grenze?`, a:`<b>Nutzen:</b> ${p.plus}<br><br><b>Grenze:</b> ${p.minus}` });
+});
+CARDS.push(
+  { cat:"Deeskalation", q:"Die fünf Schritte der Prozesslandkarte für Deeskalation in Paarkonflikten?", a:"<b>1</b> Rahmen sichern · <b>2</b> Tempo reduzieren · <b>3</b> Schleife statt Schuld beschreiben · <b>4</b> Auftrag differenzieren · <b>5</b> Wirkung prüfen" },
+  { cat:"Deeskalation", q:"Woran prüfst Du nach einer Intervention ihre Wirkung?", a:"Sinkt oder steigt die <b>Aktivierung</b>? Können beide <b>differenzierter sprechen</b>? Wird <b>Verantwortung</b> klarer oder diffuser? Entsteht <b>Wahlmöglichkeit</b>? Wird eine Person leiser, weil sie sich <b>sicherer</b> fühlt — oder weil sie <b>eingeschüchtert</b> ist?" },
+  { cat:"Deeskalation", q:"Wie beschreibst Du eine Konfliktschleife, ohne eine Person zum Problemträger zu machen?", a:"Zirkulär — Handlungen verbinden, ohne Verantwortung gleichzusetzen:<br><br><i>„Je dringlicher Sie Kontakt einfordern, desto stärker ziehen Sie sich zurück. Dieser Rückzug erhöht wiederum den Druck. Passt diese Beschreibung für beide?“</i>" },
+  { cat:"Häufige Fallen", q:"Nenne drei häufige Fallen in der Arbeit mit eskalierten Paaren.", a:"· zu früh nach einem <b>gemeinsamen Ziel</b> suchen<br>· <b>Symmetrie behaupten</b>, obwohl Macht und Verantwortung ungleich verteilt sind<br>· so stark <b>kontrollieren</b>, dass keine Eigenverantwortung erkennbar bleibt<br>· Inhalte klären, obwohl zuerst der <b>Interaktionsrahmen</b> dran ist<br>· Hypothese mit <b>Tatsache</b> verwechseln" },
+  { cat:"Sicherheit", q:"Konflikt ist nicht gleich Gewalt — was ist vor gemeinsamer Deeskalationsarbeit zu prüfen?", a:"Ob beide Personen <b>frei sprechen</b> können und ob <b>Einschüchterung, Drohung, Überwachung, Zwang, körperliche oder sexualisierte Gewalt</b> eine Rolle spielen. Bei relevanten Hinweisen reicht Allparteilichkeit nicht aus: <b>Schutz, Verantwortungszuordnung und Fachklärung haben Vorrang.</b>" },
+  { cat:"Entwicklungsstufen", q:"Die vier Entwicklungsstufen der Kompetenzmatrix?", a:"<b>Grundgelegt</b> — Begriffe und Grundannahmen bekannt, Anwendung braucht Orientierung<br><b>Anwendbar</b> — bewusster Einsatz in überschaubaren Situationen<br><b>Stabil</b> — bleibt auch bei Komplexität und Spannung verfügbar<br><b>Integrativ</b> — flexibel, begründet und wirkungssensibel verbunden" },
+  { cat:"Auswahlhilfe", q:"Die sechs Prüffragen vor einer Intervention?", a:"<b>1</b> Aktueller Auftrag? <b>2</b> Ausreichende Sicherheit? <b>3</b> Was ist beobachtbar, was nur Hypothese? <b>4</b> Welche Perspektive eröffnet jetzt einen Unterschied? <b>5</b> Mögliche Nebenwirkung? <b>6</b> Woran prüfe ich die Wirkung?" },
+  { cat:"Grenzreflexion", q:"Grenzerweiterung vs. Grenzüberschreitung — worin liegt der Unterschied?", a:"<b>Grenzerweiterung:</b> Unsicherheit dosiert aushalten und neue Handlungen erproben.<br><br><b>Grenzüberschreitung:</b> Kompetenz, Zuständigkeit, Schutz oder Selbstfürsorge werden nicht ausreichend beachtet." },
+  { cat:"Arbeitsdefinition", q:"Was bedeutet „Sicherheit“ in anspruchsvollen Beratungen (Arbeitsdefinition)?", a:"Nicht Kontrolle oder sofortige Lösung, sondern: unter Spannung <b>wahrnehmungs- und beziehungsfähig</b> bleiben · <b>Auftrag, Kontext, Sicherheit</b> klären · <b>Beobachtung und Hypothese</b> unterscheiden · mehrere <b>Handlungsmöglichkeiten</b> entwickeln · bewusst <b>auswählen</b> · Wirkung <b>prüfen und korrigieren</b>." }
+);
+
+/* ---------- Hilfsfunktionen ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const fmtDate = iso => { if(!iso) return ""; const [y,m,d] = iso.split("-"); return `${d}.${m}.${y}`; };
+
+const FIELD_IDS = ["trInt","trGoal","trSign","trRisk","trAuf","trLoop","trAlt","ev1","ev2","ev3","ev4","ev5","ev6","trTransfer","simInt","wr1","wr2","wr3","wr4","wr5","fr1","fr2","fr3","fr4","fr5","fr6","fr7","fr8","fr9"];
+
+/* ---------- Persistenz (Gerätespeicher) ---------- */
+const SKEY = "lerncoach-state-v1";
+let saveTimer = null;
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(SKEY, JSON.stringify(state));
+      const d = $("saveDot");
+      d.style.display = "inline";
+      clearTimeout(d._t); d._t = setTimeout(() => d.style.display = "none", 1800);
+    } catch(_){}
+  }, 250);
+}
+function loadSaved() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SKEY));
+    if (s && Array.isArray(s.kompetenzen)) Object.assign(state, s);
+  } catch(_){}
+}
+
+/* ---------- Tabs ---------- */
+document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+document.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => showTab(b.dataset.goto)));
+function showTab(t) {
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("active", x.dataset.tab === t));
+  document.querySelectorAll(".tabpane").forEach(x => x.classList.toggle("active", x.id === "pane-" + t));
+  window.scrollTo(0,0);
+}
+
+/* ---------- Theme ---------- */
+$("btnTheme").addEventListener("click", () => {
+  const r = document.documentElement;
+  const cur = r.getAttribute("data-theme");
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  r.setAttribute("data-theme", (cur ? cur === "dark" : dark) ? "light" : "dark");
+});
+
+/* ---------- Kompetenzmatrix ---------- */
+function renderKomp() {
+  $("kompList").innerHTML = state.kompetenzen.map((k,i) => `
+    <div class="komp">
+      <div class="row1"><span class="name">${esc(k.name)}</span><span class="orig">Ausgang: ${esc(k.orig)}</span></div>
+      <div class="steps">${[1,2,3,4].map(s => `<button class="step ${k.level>=s?"on":""}" data-k="${i}" data-s="${s}" title="${STUFEN[s-1]}" aria-label="${esc(k.name)}: ${STUFEN[s-1]}"></button>`).join("")}</div>
+      <div class="steplabels">${STUFEN.map((n,j) => `<span class="${k.level===j+1?"cur":""}">${n}</span>`).join("")}</div>
+      ${k.level===0 ? `<div class="unobs">noch zu beobachten — es liegt keine Trainingsbeobachtung vor</div>` : ""}
+      <div class="next"><b>Nächster beobachtbarer Schritt:</b> ${esc(k.next)}</div>
+    </div>`).join("");
+  $("kompList").querySelectorAll(".step").forEach(b => b.addEventListener("click", () => {
+    const k = state.kompetenzen[+b.dataset.k], s = +b.dataset.s;
+    k.level = (k.level === s) ? s-1 : s;
+    renderKomp(); save();
+  }));
+}
+
+/* ---------- Lernplan ---------- */
+function renderPlan() {
+  $("planList").innerHTML = state.plan.map((g,gi) => {
+    const done = g.done.filter(Boolean).length;
+    const pct = Math.round(done / g.steps.length * 100);
+    return `<div class="goal">
+      <div class="ghead"><h4>${esc(g.title)}</h4><div class="meter"><div style="width:${pct}%"></div></div><span class="meter-label">${done}/${g.steps.length}</span></div>
+      <ul class="checks">${g.steps.map((s,si) => `<li class="${g.done[si]?"done":""}"><input type="checkbox" id="pl${gi}_${si}" ${g.done[si]?"checked":""} data-g="${gi}" data-s="${si}"><label for="pl${gi}_${si}">${si+1}. ${esc(s)}</label></li>`).join("")}</ul>
+    </div>`;
+  }).join("") + `<p style="font-size:13px;color:var(--muted);margin:2px 0 0"><b>Ziel C · Integrative Arbeitsweise</b> läuft quer durch alle Einheiten: Interventionslandkarte, eigene Formulierungen, Reflexionslog und Fallkonzeptionen entstehen fortlaufend.</p>`;
+  $("planList").querySelectorAll("input[type=checkbox]").forEach(c => c.addEventListener("change", () => {
+    state.plan[+c.dataset.g].done[+c.dataset.s] = c.checked;
+    renderPlan(); renderTiles(); save();
+  }));
+}
+
+/* ---------- Protokoll ---------- */
+function renderLog() {
+  $("logTable").querySelector("tbody").innerHTML = state.log.map((e,i) =>
+    `<tr><td style="white-space:nowrap">${fmtDate(e.date)}</td><td>${esc(e.mode)}</td><td>${esc(e.topic)}</td><td>${esc(e.obs)}</td><td>${esc(e.next)}</td><td><button class="btn small" data-del="${i}" title="Eintrag löschen">✕</button></td></tr>`).join("");
+  $("logTable").querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => { state.log.splice(+b.dataset.del,1); renderLog(); renderTiles(); save(); }));
+}
+$("logAdd").addEventListener("click", () => {
+  const e = { date: $("logDate").value || new Date().toISOString().slice(0,10), mode: $("logMode").value, topic: $("logTopic").value.trim(), obs: $("logObs").value.trim(), next: $("logNext").value.trim() };
+  if (!e.topic && !e.obs) return;
+  state.log.push(e);
+  $("logTopic").value = $("logObs").value = $("logNext").value = "";
+  renderLog(); renderTiles(); save();
+});
+
+/* ---------- Lernfragen ---------- */
+function renderQ() {
+  $("qList").innerHTML = state.fragen.map((q,i) =>
+    `<li class="${q.done?"done":""}"><input type="checkbox" id="q${i}" ${q.done?"checked":""} data-q="${i}"><label for="q${i}">${esc(q.t)}</label></li>`).join("");
+  $("qList").querySelectorAll("input").forEach(c => c.addEventListener("change", () => { state.fragen[+c.dataset.q].done = c.checked; renderQ(); save(); }));
+}
+$("qAdd").addEventListener("click", () => {
+  const t = $("qNew").value.trim();
+  if (!t) return;
+  state.fragen.push({t, done:false}); $("qNew").value = ""; renderQ(); save();
+});
+
+/* ---------- Kacheln ---------- */
+function renderTiles() {
+  const units = state.log.filter(e => e.mode !== "Standortbestimmung").length;
+  $("tileUnits").textContent = units;
+  const all = state.plan.reduce((a,g) => a + g.steps.length, 0);
+  const done = state.plan.reduce((a,g) => a + g.done.filter(Boolean).length, 0);
+  $("tileSteps").textContent = `${done} / ${all}`;
+  $("tilePhase").textContent = units === 0 ? "Standortbestimmung abgeschlossen" : "Trainingsphase aktiv";
+  $("tilePhaseD").textContent = units === 0 ? "noch keine Trainingseinheit ausgewertet" : `zuletzt: ${fmtDate(state.log[state.log.length-1].date)}`;
+}
+
+/* ---------- Perspektiven ---------- */
+$("perspCards").innerHTML = PERSP.map(p => `
+  <div class="pcard" style="--pc:${p.c}">
+    <h4>${p.n}</h4>
+    <div class="lbl">Aufmerksamkeit</div><p>${p.att}</p>
+    <div class="lbl">Typische Frage</div><p>${p.q}</p>
+    <div class="lbl">Möglicher Nutzen</div><p>${p.plus}</p>
+    <div class="lbl">Mögliche Grenze</div><p>${p.minus}</p>
+  </div>`).join("");
+
+/* ---------- Karteikarten ---------- */
+let fcOrder = CARDS.map((_,i) => i), fcIdx = 0, fcBack = false;
+function renderCard() {
+  const c = CARDS[fcOrder[fcIdx]];
+  $("fcPos").textContent = `${fcIdx+1} / ${CARDS.length}`;
+  $("fcCat").textContent = c.cat;
+  $("fcard").innerHTML = fcBack
+    ? `<div class="cat">${esc(c.cat)}</div><div class="a">${c.a}</div><div class="flip">Antippen für die Frage</div>`
+    : `<div class="cat">${esc(c.cat)}</div><div class="q">${esc(c.q)}</div><div class="flip">Antippen zum Umdrehen</div>`;
+}
+function flip(){ fcBack = !fcBack; renderCard(); }
+$("fcard").addEventListener("click", flip);
+$("fcard").addEventListener("keydown", e => { if(e.key===" "||e.key==="Enter"){ e.preventDefault(); flip(); } });
+$("fcFlip").addEventListener("click", flip);
+$("fcPrev").addEventListener("click", () => { fcIdx = (fcIdx-1+CARDS.length)%CARDS.length; fcBack=false; renderCard(); });
+$("fcNext").addEventListener("click", () => { fcIdx = (fcIdx+1)%CARDS.length; fcBack=false; renderCard(); });
+$("fcShuffle").addEventListener("click", () => {
+  for (let i=fcOrder.length-1; i>0; i--) { const j = Math.floor(Math.random()*(i+1)); [fcOrder[i],fcOrder[j]]=[fcOrder[j],fcOrder[i]]; }
+  fcIdx = 0; fcBack = false; renderCard();
+});
+
+/* ---------- Transferlog ---------- */
+function renderTl() {
+  $("tlTable").querySelector("tbody").innerHTML = state.transfer.map((e,i) =>
+    `<tr><td style="white-space:nowrap">${fmtDate(e.date)}</td><td>${esc(e.sit)}</td><td>${esc(e.skill)}</td><td>${esc(e.effect)}</td><td>${esc(e.res)}</td><td>${esc(e.keep)}</td><td><button class="btn small" data-tld="${i}">✕</button></td></tr>`).join("")
+    || `<tr><td colspan="7" style="color:var(--muted)">Noch keine Einträge.</td></tr>`;
+  $("tlTable").querySelectorAll("[data-tld]").forEach(b => b.addEventListener("click", () => { state.transfer.splice(+b.dataset.tld,1); renderTl(); save(); }));
+}
+$("tlAdd").addEventListener("click", () => {
+  const e = { date: $("tlDate").value || new Date().toISOString().slice(0,10), sit: $("tlSit").value.trim(), skill: $("tlSkill").value.trim(), effect: $("tlEffect").value.trim(), res: $("tlRes").value.trim(), keep: $("tlKeep").value.trim() };
+  if (!e.sit && !e.skill) return;
+  state.transfer.push(e);
+  ["tlSit","tlSkill","tlEffect","tlRes","tlKeep"].forEach(id => $(id).value = "");
+  renderTl(); save();
+});
+
+/* ---------- Felder spiegeln ---------- */
+FIELD_IDS.forEach(id => {
+  const el = $(id);
+  el.addEventListener("input", () => {
+    state.felder[id] = el.value;
+    if (id === "trInt") { $("simInt").value = el.value; state.felder.simInt = el.value; }
+    if (id === "simInt") { $("trInt").value = el.value; state.felder.trInt = el.value; }
+    save();
+  });
+});
+document.querySelectorAll("input[name=tvar]").forEach(r => r.addEventListener("change", () => {
+  $("trVertieft").style.display = document.querySelector("input[name=tvar]:checked").value === "vertieft" ? "" : "none";
+}));
+
+/* ---------- Modal ---------- */
+let modalFile = "export.md";
+function openModal(title, hint, text, opts = {}) {
+  $("modalTitle").textContent = title;
+  $("modalHint").textContent = hint;
+  $("modalText").value = text;
+  $("modalText").readOnly = !opts.editable;
+  $("modalLoad").style.display = opts.showLoad ? "" : "none";
+  $("copyOk").style.display = "none";
+  modalFile = opts.file || "export.md";
+  $("modalBg").classList.add("open");
+}
+$("modalClose").addEventListener("click", () => $("modalBg").classList.remove("open"));
+$("modalBg").addEventListener("click", e => { if (e.target === $("modalBg")) $("modalBg").classList.remove("open"); });
+$("modalCopy").addEventListener("click", async () => {
+  const t = $("modalText");
+  let ok = false;
+  try { await navigator.clipboard.writeText(t.value); ok = true; } catch(_){}
+  if (!ok) { t.readOnly = false; t.select(); try { ok = document.execCommand("copy"); } catch(_){} }
+  if (ok) { $("copyOk").style.display = "inline"; setTimeout(() => $("copyOk").style.display = "none", 2500); }
+});
+$("modalDownload").addEventListener("click", () => {
+  const blob = new Blob([$("modalText").value], {type: modalFile.endsWith(".json") ? "application/json" : "text/markdown"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = modalFile;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
+
+/* ---------- Markdown-Export ---------- */
+function today() { const d = new Date(); return `${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}.${d.getFullYear()}`; }
+function mdEscapeCell(s){ return String(s||"").replace(/\|/g,"\\|").replace(/\n/g," "); }
+function buildExport() {
+  const f = id => (state.felder[id] || $(id).value || "").trim();
+  const L = [];
+  L.push(`# Lernstand`, ``, `**Letzte Aktualisierung:** ${today()} (Export aus der Lerncoach-App)`, ``);
+  const units = state.log.filter(e => e.mode !== "Standortbestimmung").length;
+  L.push(`## Aktuelle Phase`, ``, units === 0 ? `Standortbestimmung abgeschlossen. Noch keine vollständige Trainingseinheit ausgewertet.` : `Trainingsphase aktiv. ${units} Einheit(en) ausgewertet.`, ``);
+  L.push(`## Sitzungsprotokoll`, ``, `| Datum | Modus | Thema | zentrale Beobachtung | nächster Schritt |`, `|---|---|---|---|---|`);
+  state.log.forEach(e => L.push(`| ${fmtDate(e.date)} | ${mdEscapeCell(e.mode)} | ${mdEscapeCell(e.topic)} | ${mdEscapeCell(e.obs)} | ${mdEscapeCell(e.next)} |`));
+  L.push(``, `## Offene Lernfragen`, ``);
+  state.fragen.forEach(q => L.push(`- [${q.done ? "x" : " "}] ${q.t}`));
+  L.push(``, `## Lernplan-Fortschritt`, ``);
+  state.plan.forEach(g => {
+    L.push(`### ${g.title}`, ``);
+    g.steps.forEach((s,i) => L.push(`- [${g.done[i] ? "x" : " "}] ${s}`));
+    L.push(``);
+  });
+  L.push(`## Kompetenzmatrix (Arbeitsstand)`, ``, `| Kompetenz | Stand | Nächster beobachtbarer Entwicklungsschritt |`, `|---|---|---|`);
+  state.kompetenzen.forEach(k => L.push(`| ${mdEscapeCell(k.name)} | ${k.level === 0 ? "noch zu beobachten" : STUFEN[k.level-1]} | ${mdEscapeCell(k.next)} |`));
+  L.push(``, `> Aktualisierungsregel: Stufen nur ändern, wenn konkrete Beobachtungen vorliegen — mit Datum, Kontext, beobachtbarem Verhalten, vermuteter Wirkung und verbleibender Lernfrage.`, ``);
+  const tr = ["trInt","trGoal","trSign","trRisk"].map(f);
+  if (tr.some(Boolean)) {
+    L.push(`## Training 01 — Arbeitsnotizen`, ``);
+    const lbl = ["Erste Intervention (Wortlaut)","Ziel der Intervention","Beobachtbares Zeichen hilfreicher Wirkung","Risiko"];
+    tr.forEach((v,i) => { if (v) L.push(`**${lbl[i]}:**`, ``, v, ``); });
+    const vt = { trAuf:"Aufträge", trLoop:"Konfliktschleife (zirkulär)", trAlt:"Alternative Intervention" };
+    Object.entries(vt).forEach(([id,n]) => { const v = f(id); if (v) L.push(`**${n}:**`, ``, v, ``); });
+  }
+  const ev = ["ev1","ev2","ev3","ev4","ev5","ev6"].map(f);
+  if (ev.some(Boolean)) {
+    L.push(`## Auswertung`, ``);
+    const lbl = ["Erkennbare Stärken","Vermutete Wirkung der Intervention","Fachliche Einordnung","Mögliche blinde Flecken","Alternative Hypothesen und Vorgehensweisen","Nächster Entwicklungsschritt"];
+    ev.forEach((v,i) => { if (v) L.push(`### ${lbl[i]}`, ``, v, ``); });
+  }
+  if (f("trTransfer")) L.push(`## Transferfrage — Antwort`, ``, f("trTransfer"), ``);
+  if (state.transfer.length) {
+    L.push(`## Transferlog`, ``, `| Datum | Situation | bewusst erprobte Fähigkeit | beobachtete Wirkung | eigene Resonanz | beibehalten/verändern |`, `|---|---|---|---|---|---|`);
+    state.transfer.forEach(e => L.push(`| ${fmtDate(e.date)} | ${mdEscapeCell(e.sit)} | ${mdEscapeCell(e.skill)} | ${mdEscapeCell(e.effect)} | ${mdEscapeCell(e.res)} | ${mdEscapeCell(e.keep)} |`));
+    L.push(``);
+  }
+  const wr = ["wr1","wr2","wr3","wr4","wr5"].map(f);
+  if (wr.some(Boolean)) {
+    L.push(`## Wochenreflexion`, ``);
+    const lbl = ["Wo blieb ich unter Spannung handlungsfähig?","Wo wurde ich zu schnell, zu steuernd oder zu zurückhaltend?","Welche alternative Hypothese hat meinen Blick erweitert?","Welche Intervention möchte ich wiederholen?","Wo brauche ich Fachberatung, Supervision oder klare Abgrenzung?"];
+    wr.forEach((v,i) => { if (v) L.push(`**${lbl[i]}**`, ``, v, ``); });
+  }
+  const fr = ["fr1","fr2","fr3","fr4","fr5","fr6","fr7","fr8","fr9"].map(f);
+  if (fr.some(Boolean)) {
+    L.push(`## Fallreflexion (anonymisiert)`, ``);
+    const lbl = ["Anlass und Kontext","Beobachtungen","Aussagen und Perspektiven","Eigene Bewertungen und Resonanzen","Risiken und Schutzfaktoren","Alternative systemische Hypothesen","Perspektivenvergleich","Auswahl einer Intervention","Nächster kleiner Schritt"];
+    fr.forEach((v,i) => { if (v) L.push(`### ${i+1}. ${lbl[i]}`, ``, v, ``); });
+  }
+  return L.join("\n");
+}
+function doExport() {
+  const d = new Date().toISOString().slice(0,10);
+  openModal("Markdown-Export für den Obsidian-Vault",
+    `Inhalt kopieren und im Vault „systemischer-coach" ablegen — z. B. als lernstand.md (ersetzen) oder als datierte Notiz. Vorgeschlagener Dateiname: lernstand-${d}.md`,
+    buildExport(), { file: `lernstand-${d}.md` });
+}
+$("btnExport").addEventListener("click", doExport);
+$("btnExport2").addEventListener("click", doExport);
+
+/* ---------- Backup ---------- */
+function doBackup() {
+  FIELD_IDS.forEach(id => state.felder[id] = $(id).value);
+  openModal("Stand sichern / laden",
+    `Sichern: JSON kopieren oder herunterladen (z. B. zum Übertragen zwischen Mac und iPhone). Laden: gesicherten JSON-Text hier einfügen und „Aus Textfeld wiederherstellen" antippen. Auf diesem Gerät speichert die App automatisch.`,
+    JSON.stringify(state, null, 2),
+    { editable: true, showLoad: true, file: `lerncoach-stand-${new Date().toISOString().slice(0,10)}.json` });
+}
+$("btnBackup").addEventListener("click", doBackup);
+$("btnBackup2").addEventListener("click", doBackup);
+$("modalLoad").addEventListener("click", () => {
+  try {
+    const s = JSON.parse($("modalText").value);
+    if (!s || !Array.isArray(s.kompetenzen)) throw new Error("Format");
+    Object.assign(state, s);
+    FIELD_IDS.forEach(id => { $(id).value = (state.felder && state.felder[id]) || ""; });
+    renderKomp(); renderPlan(); renderLog(); renderQ(); renderTiles(); renderTl(); save();
+    $("modalBg").classList.remove("open");
+  } catch(e) { alert("Das ist kein gültiger Sicherungs-JSON."); }
+});
+
+/* ---------- Simulations-Prompt ---------- */
+$("btnSimPrompt").addEventListener("click", () => {
+  const iv = ($("simInt").value || "").trim();
+  const p = [
+`Modus: Fallsimulation. Fokus: Gesprächssteuerung bei eskaliertem Paarkonflikt (Training 01 aus meinem Lerncoach-Vault "systemischer-coach").`,
+``,
+`Kontext zu mir: solide systemische Grundkenntnisse; Stärken in Auftragsklärung und Gesprächssteuerung; Entwicklungsfelder: eskalierte Paarkonflikte und hoch belastete Familiensysteme. Bevorzugte Perspektiven: lösungsfokussiert, narrativ, strukturell, mehrgenerational, hypnosystemisch. Feedback bitte qualitativ, klar und kritisch-konstruktiv — bestätige mich nicht pauschal.`,
+``,
+`Fall: Mara und Alex (alle Namen erfunden). Seit zwölf Jahren zusammen, zwei Kinder im Schulalter. Mara hat den Termin vereinbart; häufige laute Konflikte, zunehmender Rückzug. Sicherheitslage zu Beginn ungeklärt.`,
+`Mara: erlebt Alex als emotional abwesend; will, dass die Beratung ihm "endlich klarmacht, was er anrichtet"; wird dringlicher, wenn er schweigt. Alex: erlebt Maras Gesprächsversuche als Verhöre; kam wegen Trennungsdrohung; zieht sich zurück oder wird sarkastisch.`,
+``,
+`Eingangsszene:`,
+`Mara: "Sagen Sie ihm bitte gleich, dass eine Familie so nicht funktionieren kann. Er sitzt nur da und wartet, bis ich alles erledige."`,
+`Alex: "Genau deshalb wollte ich nicht mitkommen. Sie sucht nur jemanden, der bestätigt, dass ich an allem schuld bin."`,
+`Mara: "Du bist unglaublich. Nicht einmal hier kannst du einmal ehrlich sein."`,
+`Alex: "Und du kannst nicht fünf Minuten den Mund halten."`,
+`Beide wenden sich an mich und sprechen gleichzeitig.`,
+``,
+`Spielregeln: Übernimm Mara und Alex realistisch und bleibe in den Rollen. Reagiere auf meine konkrete Intervention — weder künstlich leicht noch grundsätzlich erfolglos. Keine fachliche Hilfestellung während der Simulation, außer ich bitte um eine Pause oder Reflexion. Erfinde keine Gewaltgeschichte; auf Sicherheitsfragen antworte differenziert. Beende nach einem sinnvollen Lernabschnitt und werte dann strukturiert aus: erkennbare Stärken, vermutete Wirkung, fachliche Einordnung, mögliche blinde Flecken, alternative Hypothesen, nächster Entwicklungsschritt.`,
+``,
+iv ? `Meine erste Intervention im Wortlaut:\n"${iv}"` : `Frage mich zu Beginn: "Wie lautet Deine erste Intervention im Wortlaut?"`
+  ].join("\n");
+  openModal("Simulations-Prompt für Claude", "In einen Claude-Chat einfügen — die Simulation startet direkt mit der Eingangsszene.", p, { file: "simulations-prompt.txt" });
+});
+
+/* ---------- Init ---------- */
+loadSaved();
+renderKomp(); renderPlan(); renderLog(); renderQ(); renderTiles(); renderTl(); renderCard();
+FIELD_IDS.forEach(id => { if (state.felder && state.felder[id]) $(id).value = state.felder[id]; });
+
+/* ---------- Service Worker ---------- */
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>
